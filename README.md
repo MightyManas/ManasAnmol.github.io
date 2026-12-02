@@ -22,7 +22,8 @@ Features live client-side physics simulation engines built into an interactive *
 2. In your GitHub repo, go to **Settings → Pages → Build and deployment**:
    - Source: **Deploy from a branch**
    - Branch: `main` / `/ (root)`
-   - Click **Save**. (The included `.nojekyll` and `CNAME` files configure GitHub Pages automatically.)
+   - Click **Save**. (The included `.nojekyll` file ensures static files serve cleanly.)
+3. Confirm your live preview URL (`https://mightymanas.github.io/ManasAnmol.github.io/`) loads before opening the `is-a.dev` PR.
 
 ---
 
@@ -41,5 +42,5 @@ Features live client-side physics simulation engines built into an interactive *
      }
    }
    ```
-3. Open a Pull Request to `is-a-dev/register` and wait for automated checks & maintainer approval.
-4. Once merged and DNS propagates, enable **Enforce HTTPS** in GitHub repo **Settings → Pages**.
+3. Open a Pull Request to `is-a-dev/register` using `https://mightymanas.github.io/ManasAnmol.github.io/` as the Website Preview link.
+4. **After** the PR is merged, go back to your repo's **Settings → Pages → Custom domain**, enter `manasanmol.is-a.dev`, click **Save**, and enable **Enforce HTTPS**.

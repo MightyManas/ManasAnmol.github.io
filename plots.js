@@ -50,18 +50,23 @@
 
   function baseLayout(title, xTitle, yTitle, extra = {}) {
     const th = getPlotTheme();
-    return {
-      title: { text: title, font: { family: "IBM Plex Sans, sans-serif", size: 14, color: th.text }, x: 0.02 },
+    const layout = {
+      autosize: true,
+      height: 414,
+      title: { text: title, font: { family: "IBM Plex Sans, sans-serif", size: 14, color: th.text }, x: 0.01 },
       paper_bgcolor: th.paper,
       plot_bgcolor: th.plot,
       font: { family: "JetBrains Mono, monospace", size: 11, color: th.muted },
-      margin: { l: 58, r: 22, t: 44, b: 48 },
+      margin: { l: 64, r: 24, t: 56, b: 74, ...(extra.margin || {}) },
       xaxis: { title: xTitle, gridcolor: th.grid, zerolinecolor: th.grid, ...(extra.xaxis || {}) },
       yaxis: { title: yTitle, gridcolor: th.grid, zerolinecolor: th.grid, ...(extra.yaxis || {}) },
-      legend: { orientation: "h", y: -0.22, x: 0, font: { size: 10, color: th.text } },
-      hovermode: "closest",
-      ...extra
+      legend: { orientation: "h", y: -0.25, x: 0, font: { size: 10, color: th.text } },
+      hovermode: "closest"
     };
+    for (const [k, v] of Object.entries(extra)) {
+      if (k !== "xaxis" && k !== "yaxis" && k !== "margin") layout[k] = v;
+    }
+    return layout;
   }
 
   // 1. Onsager exact 2D Ising spontaneous magnetization m(T) + critical markers
@@ -247,6 +252,8 @@
         "Ising Temperature T / J (Tc ≈ 2.269)",
         "Order Parameter / Spanning Prob.",
         {
+          margin: { t: 82, b: 78 },
+          title: { text: "Phase Transitions: Onsager 2D Ising & Finite-Size Site Percolation", font: { family: "IBM Plex Sans, sans-serif", size: 14, color: th.text }, x: 0.01, y: 0.97 },
           xaxis: { domain: [0, 1], title: "Ising T / J (bottom) · Percolation p (top)", gridcolor: th.grid },
           xaxis2: { overlaying: "x", side: "top", range: [0.35, 0.84], showgrid: false, tickfont: { size: 10 } },
           shapes: [
@@ -407,8 +414,23 @@
       );
     }
 
+    // Remove any placeholder text before Plotly mounts
+    for (const node of Array.from(el.childNodes)) {
+      if (node.nodeType === Node.TEXT_NODE) node.remove();
+    }
     await Plotly.react(el, traces, layout, config);
+    Plotly.Plots.resize(el);
   }
+
+  window.addEventListener("resize", () => {
+    if (!window.Plotly) return;
+    ["main-plotly", "dossier-plot"].forEach((id) => {
+      const node = document.getElementById(id);
+      if (node && node.classList.contains("js-plotly-plot")) {
+        window.Plotly.Plots.resize(node);
+      }
+    });
+  });
 
   window.SciPlots = {
     loadPlotly,

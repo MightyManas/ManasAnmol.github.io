@@ -897,12 +897,10 @@ html[data-theme="light"] .btn-primary {
 }
 
 .plotly-box {
+  display: block;
   width: 100%;
-  min-height: 390px;
-  padding: 10px 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  min-height: 430px;
+  padding: 8px 10px;
   color: var(--text-dim);
   font-family: var(--font-mono);
   font-size: 0.82rem;

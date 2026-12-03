@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technical Dossier — Manas Anmol</title>
+  <meta name="description" content="Technical research and computational physics dossier by Manas Anmol, IISER Pune." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0d12'/%3E%3Cpath d='M16 46 L26 18 L32 34 L38 18 L48 46' stroke='%2338bdf8' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='14' r='3' fill='%23f59e0b'/%3E%3C/svg%3E"
+  />
+</head>
+<body>
+  <div class="coordinate-bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span id="brand-domain">manasanmol.is-a.dev</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Dossier navigation">
+        <a href="index.html#research">Research</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#laboratory">Laboratory</a>
+        <a href="index.html#plots">Plots</a>
+        <a href="index.html#cv">CV</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">
+          <span class="theme-label" id="theme-label">MONOGRAPH</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container dossier-page">
+      <div class="dossier-breadcrumb">
+        <a href="index.html#research" class="meta-link">← Back to Portfolio</a>
+        <span id="dossier-status" class="mono-badge"></span>
+      </div>
+
+      <header class="dossier-page-head">
+        <span id="dossier-category" class="section-kicker"></span>
+        <h1 id="dossier-title" class="hero-title">Loading Dossier…</h1>
+        <p id="dossier-subtitle" class="dossier-meta"></p>
+        <div id="dossier-tags" class="tech-pills dossier-page-tags"></div>
+
+        <div class="hero-cta" style="margin-top: 18px;">
+          <a id="dossier-repo-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" hidden>
+            View on GitHub ↗
+          </a>
+          <a id="dossier-lab-btn" href="index.html#laboratory" class="btn btn-primary" hidden>
+            Open Interactive Simulation in Lab →
+          </a>
+        </div>
+      </header>
+
+      <article class="dossier-body" id="dossier-content">
+        <section class="dossier-section">
+          <h2>1. Overview &amp; Motivation</h2>
+          <p id="d-overview"></p>
+          <p id="d-motivation"></p>
+        </section>
+
+        <section class="dossier-section">
+          <h2>2. Physical &amp; Mathematical Model</h2>
+          <p id="d-model"></p>
+          <div id="d-equations" class="equation-stack"></div>
+          <h3>Key Assumptions</h3>
+          <ul id="d-assumptions" class="dossier-list"></ul>
+        </section>
+
+        <section class="dossier-section">
+          <h2>3. Numerical Methods &amp; Implementation</h2>
+          <p id="d-methods"></p>
+        </section>
+
+        <section class="dossier-section" id="d-figure-section">
+          <h2>4. Interactive Figure &amp; Parameter Explorer</h2>
+          <div class="plot-card">
+            <div id="dossier-plot-controls" class="sim-sliders" style="padding: 12px 14px 4px;"></div>
+            <div id="dossier-plot" class="plotly-box">Loading scientific plot…</div>
+            <p id="d-plot-caption" class="plot-caption"></p>
+          </div>
+        </section>
+
+        <section class="dossier-section">
+          <h2>5. Observations &amp; Results</h2>
+          <ul id="d-results" class="dossier-list"></ul>
+        </section>
+
+        <section class="dossier-section">
+          <h2>6. Limitations &amp; Future Work</h2>
+          <ul id="d-limitations" class="dossier-list"></ul>
+        </section>
+
+        <section class="dossier-section">
+          <h2>7. References</h2>
+          <ol id="d-references" class="dossier-list"></ol>
+        </section>
+      </article>
+
+      <nav class="dossier-pager" aria-label="Switch dossier">
+        <a id="prev-dossier" href="#" class="btn btn-secondary">← Previous</a>
+        <a id="next-dossier" href="#" class="btn btn-secondary">Next →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Manas Anmol · IISER Pune · Computational Physics</span>
+      <span class="mono-muted" id="footer-domain">manasanmol.is-a.dev</span>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="simulations.js"></script>
+  <script src="plots.js"></script>
+  <script src="dossiers-data.js"></script>
+  <script src="dossier.js"></script>
+</body>
+</html>

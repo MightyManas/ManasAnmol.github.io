@@ -8,6 +8,7 @@ window.SITE_CONFIG = {
   email: "manasanmol77@gmail.com",
   location: "Pune, India",
   institution: "IISER Pune",
+  cvPdf: "assets/Manas_Anmol_CV.pdf",
   links: {
     github: "https://github.com/MightyManas",
     linkedin: "https://www.linkedin.com/in/manasanmol", // Verify/update your LinkedIn URL slug

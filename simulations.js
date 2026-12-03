@@ -168,6 +168,7 @@ class PercolationSim {
   }
 
   solveClusters() {
+    // Hoshen-Kopelman algorithm with Union-Find path compression
     const L = this.L;
     const N = this.N;
     const labels = this.labels;
@@ -175,84 +176,118 @@ class PercolationSim {
     const p = this.p;
 
     labels.fill(-1);
+    const parent = [];
+    const compSize = [];
+    const minX = [];
+    const maxX = [];
+    const minY = [];
+    const maxY = [];
+
+    const findRoot = (x) => {
+      let r = x;
+      while (parent[r] !== r) r = parent[r];
+      while (parent[x] !== r) {
+        const nxt = parent[x];
+        parent[x] = r;
+        x = nxt;
+      }
+      return r;
+    };
+
+    const union = (a, b) => {
+      const ra = findRoot(a);
+      const rb = findRoot(b);
+      if (ra === rb) return ra;
+      const keep = compSize[ra] >= compSize[rb] ? ra : rb;
+      const drop = keep === ra ? rb : ra;
+      parent[drop] = keep;
+      compSize[keep] += compSize[drop];
+      if (minX[drop] < minX[keep]) minX[keep] = minX[drop];
+      if (maxX[drop] > maxX[keep]) maxX[keep] = maxX[drop];
+      if (minY[drop] < minY[keep]) minY[keep] = minY[drop];
+      if (maxY[drop] > maxY[keep]) maxY[keep] = maxY[drop];
+      return keep;
+    };
+
+    let nextLabel = 0;
+    for (let y = 0; y < L; y++) {
+      for (let x = 0; x < L; x++) {
+        const idx = y * L + x;
+        if (thresholds[idx] > p) continue;
+
+        const left = x > 0 ? labels[idx - 1] : -1;
+        const up = y > 0 ? labels[idx - L] : -1;
+
+        if (left === -1 && up === -1) {
+          const lbl = nextLabel++;
+          parent.push(lbl);
+          compSize.push(1);
+          minX.push(x);
+          maxX.push(x);
+          minY.push(y);
+          maxY.push(y);
+          labels[idx] = lbl;
+        } else if (left !== -1 && up === -1) {
+          const r = findRoot(left);
+          labels[idx] = r;
+          compSize[r]++;
+          if (x < minX[r]) minX[r] = x;
+          if (x > maxX[r]) maxX[r] = x;
+          if (y < minY[r]) minY[r] = y;
+          if (y > maxY[r]) maxY[r] = y;
+        } else if (left === -1 && up !== -1) {
+          const r = findRoot(up);
+          labels[idx] = r;
+          compSize[r]++;
+          if (x < minX[r]) minX[r] = x;
+          if (x > maxX[r]) maxX[r] = x;
+          if (y < minY[r]) minY[r] = y;
+          if (y > maxY[r]) maxY[r] = y;
+        } else {
+          const r = union(left, up);
+          labels[idx] = r;
+          compSize[r]++;
+          if (x < minX[r]) minX[r] = x;
+          if (x > maxX[r]) maxX[r] = x;
+          if (y < minY[r]) minY[r] = y;
+          if (y > maxY[r]) maxY[r] = y;
+        }
+      }
+    }
+
+    // Relabel occupied cells to canonical root indices and find spanning / largest
+    const rootToCompact = new Int32Array(nextLabel).fill(-1);
     this.clusterSizes = [];
     this.spanningLabel = -1;
     this.largestLabel = -1;
     this.largestSize = 0;
     this.spans = false;
-
-    const queue = new Int32Array(N);
-    let currentLabel = 0;
+    let compactCount = 0;
 
     for (let i = 0; i < N; i++) {
-      if (thresholds[i] > p || labels[i] !== -1) continue;
-
-      let head = 0;
-      let tail = 0;
-      queue[tail++] = i;
-      labels[i] = currentLabel;
-
-      let minY = L,
-        maxY = -1,
-        minX = L,
-        maxX = -1;
-      let count = 0;
-
-      while (head < tail) {
-        const curr = queue[head++];
-        count++;
-        const x = curr % L;
-        const y = (curr / L) | 0;
-        if (y < minY) minY = y;
-        if (y > maxY) maxY = y;
-        if (x < minX) minX = x;
-        if (x > maxX) maxX = x;
-
-        // 4-neighbor von Neumann neighborhood
-        if (x > 0) {
-          const n = curr - 1;
-          if (thresholds[n] <= p && labels[n] === -1) {
-            labels[n] = currentLabel;
-            queue[tail++] = n;
-          }
+      const raw = labels[i];
+      if (raw === -1) continue;
+      const r = findRoot(raw);
+      let cLbl = rootToCompact[r];
+      if (cLbl === -1) {
+        cLbl = compactCount++;
+        rootToCompact[r] = cLbl;
+        const sz = compSize[r];
+        this.clusterSizes.push(sz);
+        const isSpanning = (minY[r] === 0 && maxY[r] === L - 1) || (minX[r] === 0 && maxX[r] === L - 1);
+        if (isSpanning && sz > (this.spanningLabel === -1 ? 0 : this.clusterSizes[this.spanningLabel])) {
+          this.spanningLabel = cLbl;
+          this.spans = true;
         }
-        if (x < L - 1) {
-          const n = curr + 1;
-          if (thresholds[n] <= p && labels[n] === -1) {
-            labels[n] = currentLabel;
-            queue[tail++] = n;
-          }
-        }
-        if (y > 0) {
-          const n = curr - L;
-          if (thresholds[n] <= p && labels[n] === -1) {
-            labels[n] = currentLabel;
-            queue[tail++] = n;
-          }
-        }
-        if (y < L - 1) {
-          const n = curr + L;
-          if (thresholds[n] <= p && labels[n] === -1) {
-            labels[n] = currentLabel;
-            queue[tail++] = n;
-          }
+        if (sz > this.largestSize) {
+          this.largestSize = sz;
+          this.largestLabel = cLbl;
         }
       }
-
-      this.clusterSizes.push(count);
-      const isSpanning = (minY === 0 && maxY === L - 1) || (minX === 0 && maxX === L - 1);
-      if (isSpanning && count > (this.spanningLabel === -1 ? 0 : this.clusterSizes[this.spanningLabel])) {
-        this.spanningLabel = currentLabel;
-        this.spans = true;
-      }
-      if (count > this.largestSize) {
-        this.largestSize = count;
-        this.largestLabel = currentLabel;
-      }
-      currentLabel++;
+      labels[i] = cLbl;
     }
 
-    this.numClusters = currentLabel;
+    this.numClusters = compactCount;
   }
 
   render(ctx, width, height, palette) {
@@ -882,9 +917,423 @@ class NavierStokesSim {
   }
 }
 
+class NBodyGravitySim {
+  constructor(preset = "kepler") {
+    this.preset = preset;
+    this.G = 1.0;
+    this.dt = 0.004;
+    this.softening = 0.035;
+    this.bodies = [];
+    this.E0 = 0;
+    this.energyDrift = 0;
+    this.angMom = 0;
+    this.time = 0;
+    this.maxTrail = 90;
+    this.loadPreset(preset);
+  }
+
+  loadPreset(preset = this.preset) {
+    this.preset = preset;
+    this.time = 0;
+    this.bodies = [];
+
+    if (preset === "figure8") {
+      // Chenciner & Montgomery (2000) exact 3-body Figure-8 choreography
+      const x1 = 0.97000436;
+      const y1 = -0.24308753;
+      const vx3 = -0.93240737;
+      const vy3 = -0.86473146;
+      this.G = 1.0;
+      this.softening = 0.005;
+      this.dt = 0.003;
+      this.bodies = [
+        { x: x1, y: y1, vx: -0.5 * vx3, vy: -0.5 * vy3, ax: 0, ay: 0, m: 1.0, role: "primary", trail: [] },
+        { x: -x1, y: -y1, vx: -0.5 * vx3, vy: -0.5 * vy3, ax: 0, ay: 0, m: 1.0, role: "accent", trail: [] },
+        { x: 0, y: 0, vx: vx3, vy: vy3, ax: 0, ay: 0, m: 1.0, role: "amber", trail: [] }
+      ];
+    } else if (preset === "binary") {
+      this.G = 1.0;
+      this.softening = 0.03;
+      this.dt = 0.004;
+      this.bodies = [
+        { x: -0.35, y: 0, vx: 0, vy: -0.84, ax: 0, ay: 0, m: 1.0, role: "amber", trail: [] },
+        { x: 0.35, y: 0, vx: 0, vy: 0.84, ax: 0, ay: 0, m: 1.0, role: "accent", trail: [] },
+        { x: 0, y: 1.38, vx: -1.16, vy: 0.04, ax: 0, ay: 0, m: 0.015, role: "primary", trail: [] },
+        { x: -1.68, y: 0.12, vx: 0.05, vy: -1.03, ax: 0, ay: 0, m: 0.008, role: "muted", trail: [] }
+      ];
+    } else {
+      // Keplerian multi-body system
+      this.G = 1.0;
+      this.softening = 0.025;
+      this.dt = 0.004;
+      const M = 2.2;
+      const orbiters = [
+        { r: 0.48, angle: 0.3, ecc: 0.94, m: 0.004, role: "accent" },
+        { r: 0.82, angle: 2.1, ecc: 1.04, m: 0.009, role: "primary" },
+        { r: 1.18, angle: 4.0, ecc: 0.96, m: 0.012, role: "amber" },
+        { r: 1.54, angle: 5.4, ecc: 1.02, m: 0.006, role: "muted" }
+      ];
+      this.bodies.push({ x: 0, y: 0, vx: 0, vy: 0, ax: 0, ay: 0, m: M, role: "amber", isStar: true, trail: [] });
+      for (const o of orbiters) {
+        const v = Math.sqrt((this.G * M) / o.r) * o.ecc;
+        this.bodies.push({
+          x: o.r * Math.cos(o.angle),
+          y: o.r * Math.sin(o.angle),
+          vx: -v * Math.sin(o.angle),
+          vy: v * Math.cos(o.angle),
+          ax: 0,
+          ay: 0,
+          m: o.m,
+          role: o.role,
+          trail: []
+        });
+      }
+    }
+
+    this._computeAccelerations();
+    const { E, Lz } = this._computeInvariants();
+    this.E0 = E;
+    this.energyDrift = 0;
+    this.angMom = Lz;
+  }
+
+  randomize() {
+    this.loadPreset(this.preset);
+  }
+
+  setParams({ G, dt, preset }) {
+    if (preset && preset !== this.preset) {
+      this.loadPreset(preset);
+      return;
+    }
+    if (typeof G === "number") this.G = G;
+    if (typeof dt === "number") this.dt = dt;
+  }
+
+  spawnOrbiter(nx, ny) {
+    // Map normalized [0,1] canvas coordinates into world [-1.9, 1.9]
+    const scale = 1.9;
+    const x = (nx - 0.5) * 2 * scale;
+    const y = (ny - 0.5) * 2 * scale;
+    const r = Math.hypot(x, y);
+    if (r < 0.12) return;
+
+    const centralMass = this.bodies.reduce((acc, b) => acc + b.m, 0);
+    const v = Math.sqrt((this.G * Math.max(0.5, centralMass * 0.85)) / r);
+    const vx = (-y / r) * v;
+    const vy = (x / r) * v;
+
+    if (this.bodies.length >= 16) {
+      // Remove oldest non-star orbiter to stay lightweight
+      const rmIdx = this.bodies.findIndex((b) => !b.isStar);
+      if (rmIdx !== -1) this.bodies.splice(rmIdx, 1);
+    }
+
+    this.bodies.push({
+      x,
+      y,
+      vx,
+      vy,
+      ax: 0,
+      ay: 0,
+      m: 0.005,
+      role: "accent",
+      trail: []
+    });
+    this._computeAccelerations();
+    const { E } = this._computeInvariants();
+    this.E0 = E;
+  }
+
+  _computeAccelerations() {
+    const n = this.bodies.length;
+    const eps2 = this.softening * this.softening;
+    const G = this.G;
+
+    for (let i = 0; i < n; i++) {
+      this.bodies[i].ax = 0;
+      this.bodies[i].ay = 0;
+    }
+
+    for (let i = 0; i < n; i++) {
+      const bi = this.bodies[i];
+      for (let j = i + 1; j < n; j++) {
+        const bj = this.bodies[j];
+        const dx = bj.x - bi.x;
+        const dy = bj.y - bi.y;
+        const r2 = dx * dx + dy * dy + eps2;
+        const invR3 = G / (r2 * Math.sqrt(r2));
+        const fx = dx * invR3;
+        const fy = dy * invR3;
+        bi.ax += fx * bj.m;
+        bi.ay += fy * bj.m;
+        bj.ax -= fx * bi.m;
+        bj.ay -= fy * bi.m;
+      }
+    }
+  }
+
+  _computeInvariants() {
+    const n = this.bodies.length;
+    const eps2 = this.softening * this.softening;
+    let K = 0;
+    let U = 0;
+    let Lz = 0;
+
+    for (let i = 0; i < n; i++) {
+      const bi = this.bodies[i];
+      K += 0.5 * bi.m * (bi.vx * bi.vx + bi.vy * bi.vy);
+      Lz += bi.m * (bi.x * bi.vy - bi.y * bi.vx);
+      for (let j = i + 1; j < n; j++) {
+        const bj = this.bodies[j];
+        const r = Math.sqrt((bj.x - bi.x) ** 2 + (bj.y - bi.y) ** 2 + eps2);
+        U -= (this.G * bi.m * bj.m) / r;
+      }
+    }
+    return { E: K + U, Lz };
+  }
+
+  step(subSteps = 4) {
+    const dt = this.dt;
+    const halfDt = 0.5 * dt;
+
+    for (let s = 0; s < subSteps; s++) {
+      // Velocity-Verlet symplectic step
+      for (const b of this.bodies) {
+        b.vx += b.ax * halfDt;
+        b.vy += b.ay * halfDt;
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+      }
+      this._computeAccelerations();
+      for (const b of this.bodies) {
+        b.vx += b.ax * halfDt;
+        b.vy += b.ay * halfDt;
+      }
+      this.time += dt;
+    }
+
+    for (const b of this.bodies) {
+      b.trail.push([b.x, b.y]);
+      if (b.trail.length > this.maxTrail) b.trail.shift();
+    }
+
+    const { E, Lz } = this._computeInvariants();
+    this.energyDrift = Math.abs(this.E0) > 1e-9 ? Math.abs((E - this.E0) / this.E0) : 0;
+    this.angMom = Lz;
+  }
+
+  render(ctx, width, height, palette) {
+    ctx.fillStyle = palette.bg;
+    ctx.fillRect(0, 0, width, height);
+
+    const cx = width * 0.5;
+    const cy = height * 0.5;
+    const scale = Math.min(width, height) / 3.9;
+
+    // Subtle polar reference rings
+    ctx.save();
+    ctx.strokeStyle = palette.grid;
+    ctx.lineWidth = 1;
+    for (const rUnit of [0.5, 1.0, 1.5]) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, rUnit * scale, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.moveTo(0, cy);
+    ctx.lineTo(width, cy);
+    ctx.moveTo(cx, 0);
+    ctx.lineTo(cx, height);
+    ctx.stroke();
+    ctx.restore();
+
+    const colorMap = {
+      amber: palette.spanning,
+      accent: palette.largest,
+      primary: palette.curveR || "#34d399",
+      muted: palette.text
+    };
+
+    for (const b of this.bodies) {
+      const col = colorMap[b.role] || palette.largest;
+
+      // Trail
+      if (b.trail.length > 1) {
+        ctx.save();
+        ctx.strokeStyle = col;
+        ctx.globalAlpha = 0.5;
+        ctx.lineWidth = b.isStar ? 1.0 : 1.5;
+        ctx.beginPath();
+        for (let i = 0; i < b.trail.length; i++) {
+          const px = cx + b.trail[i][0] * scale;
+          const py = cy + b.trail[i][1] * scale;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Body marker
+      const px = cx + b.x * scale;
+      const py = cy + b.y * scale;
+      const radius = b.isStar ? 7.5 : b.m >= 0.5 ? 5.5 : 3.5;
+
+      ctx.beginPath();
+      ctx.arc(px, py, radius, 0, Math.PI * 2);
+      ctx.fillStyle = col;
+      ctx.fill();
+    }
+  }
+
+  getMetrics() {
+    return [
+      { label: "BODIES", value: String(this.bodies.length) },
+      { label: "|ΔE / E₀|", value: this.energyDrift.toExponential(1) },
+      { label: "L_z", value: this.angMom.toFixed(3) },
+      { label: "INTEGRATOR", value: "VERLET", highlight: true }
+    ];
+  }
+}
+
+class WaveInterferenceSim {
+  constructor() {
+    this.nx = 156;
+    this.ny = 110;
+    this.wavelength = 22.0; // pixels in simulation grid
+    this.separation = 42.0;
+    this.phaseDelta = 0.0;
+    this.numSources = 2;
+    this.omega = 0.18;
+    this.t = 0;
+    this.maxPsi = 0;
+    this._offCanvas = null;
+    this._offCtx = null;
+    this._imgData = null;
+  }
+
+  randomize() {
+    this.t = 0;
+  }
+
+  setParams({ wavelength, separation, phaseDelta, numSources }) {
+    if (typeof wavelength === "number") this.wavelength = wavelength;
+    if (typeof separation === "number") this.separation = separation;
+    if (typeof phaseDelta === "number") this.phaseDelta = phaseDelta;
+    if (typeof numSources === "number") this.numSources = numSources;
+  }
+
+  _getSources() {
+    const cx = this.nx * 0.5;
+    const cy = this.ny * 0.5;
+    const halfD = this.separation * 0.5;
+    if (this.numSources === 3) {
+      return [
+        { x: cx - halfD, y: cy + halfD * 0.45, phi: 0 },
+        { x: cx + halfD, y: cy + halfD * 0.45, phi: this.phaseDelta },
+        { x: cx, y: cy - halfD * 0.85, phi: this.phaseDelta * 0.5 }
+      ];
+    }
+    return [
+      { x: cx - halfD, y: cy, phi: 0 },
+      { x: cx + halfD, y: cy, phi: this.phaseDelta }
+    ];
+  }
+
+  step() {
+    this.t += 1;
+  }
+
+  render(ctx, width, height, palette) {
+    const { nx, ny } = this;
+    if (!this._offCanvas) {
+      this._offCanvas = document.createElement("canvas");
+      this._offCanvas.width = nx;
+      this._offCanvas.height = ny;
+      this._offCtx = this._offCanvas.getContext("2d");
+      this._imgData = this._offCtx.createImageData(nx, ny);
+    }
+
+    const sources = this._getSources();
+    const k = (2.0 * Math.PI) / this.wavelength;
+    const phaseT = this.omega * this.t;
+    const data = this._imgData.data;
+    const isLight = palette.bg === "#f8f6f0";
+    let peak = 0;
+
+    for (let y = 0; y < ny; y++) {
+      for (let x = 0; x < nx; x++) {
+        let psi = 0;
+        for (let s = 0; s < sources.length; s++) {
+          const r = Math.hypot(x - sources[s].x, y - sources[s].y);
+          const amp = 1.0 / Math.sqrt(r * 0.25 + 1.0);
+          psi += amp * Math.cos(k * r - phaseT + sources[s].phi);
+        }
+        if (Math.abs(psi) > peak) peak = Math.abs(psi);
+
+        const norm = Math.max(-1, Math.min(1, psi * 0.9));
+        const p = (y * nx + x) * 4;
+        if (!isLight) {
+          if (norm >= 0) {
+            data[p] = Math.floor(12 + 44 * norm);
+            data[p + 1] = Math.floor(19 + 170 * norm);
+            data[p + 2] = Math.floor(32 + 216 * norm);
+          } else {
+            const m = -norm;
+            data[p] = Math.floor(12 + 210 * m * 0.75);
+            data[p + 1] = Math.floor(19 + 110 * m * 0.65);
+            data[p + 2] = Math.floor(32 - 14 * m);
+          }
+        } else {
+          if (norm >= 0) {
+            data[p] = Math.floor(248 - 210 * norm);
+            data[p + 1] = Math.floor(246 - 150 * norm);
+            data[p + 2] = Math.floor(240 - 95 * norm);
+          } else {
+            const m = -norm;
+            data[p] = Math.floor(248 - 40 * m);
+            data[p + 1] = Math.floor(246 - 140 * m);
+            data[p + 2] = Math.floor(240 - 210 * m);
+          }
+        }
+        data[p + 3] = 255;
+      }
+    }
+
+    this.maxPsi = peak;
+    this._offCtx.putImageData(this._imgData, 0, 0);
+    ctx.save();
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(this._offCanvas, 0, 0, width, height);
+
+    // Source markers
+    const sx = width / nx;
+    const sy = height / ny;
+    ctx.fillStyle = palette.spanning;
+    for (const s of sources) {
+      ctx.beginPath();
+      ctx.arc(s.x * sx, s.y * sy, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  getMetrics() {
+    return [
+      { label: "λ (GRID)", value: this.wavelength.toFixed(1) },
+      { label: "d / λ", value: (this.separation / this.wavelength).toFixed(2) },
+      { label: "Δφ (RAD)", value: this.phaseDelta.toFixed(2) },
+      { label: "SOURCES", value: String(this.numSources), highlight: true }
+    ];
+  }
+}
+
 window.PhysicsSims = {
   IsingMetropolisSim,
   PercolationSim,
   SirwOdeSim,
-  NavierStokesSim
+  NavierStokesSim,
+  NBodyGravitySim,
+  WaveInterferenceSim
 };

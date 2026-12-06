@@ -128,92 +128,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   };
 
-  // 4. Hero Live Navier-Stokes (simu-stuff Up Front)
-  const heroCanvas = document.getElementById("hero-fluid-canvas");
-  const heroCtx = heroCanvas ? heroCanvas.getContext("2d") : null;
-  const heroSlidersEl = document.getElementById("hero-fluid-sliders");
-  const heroMetricsEl = document.getElementById("hero-fluid-metrics");
-  const heroToggleBtn = document.getElementById("hero-fluid-toggle");
-  const heroResetBtn = document.getElementById("hero-fluid-reset");
-  const heroHintEl = document.getElementById("hero-fluid-hint");
-
-  const heroFluid = new window.PhysicsSims.NavierStokesSim(96, 68);
-  // Seed initial jet collision so first frame shows crisp colliding plumes immediately
-  heroFluid.step(42);
-  let heroRunning = !reducedMotion;
-  let heroPointerDown = false;
-  let heroLastPointer = null;
-
-  if (reducedMotion && heroToggleBtn && heroHintEl) {
-    heroToggleBtn.textContent = "Run";
-    heroHintEl.textContent = "Paused (prefers-reduced-motion) · click Run to animate";
-  }
-
-  const renderHeroFluid = () => {
-    if (!heroCtx) return;
-    heroFluid.render(heroCtx, heroCanvas.width, heroCanvas.height, getPalette());
-    if (heroMetricsEl) {
-      heroMetricsEl.innerHTML = heroFluid
-        .getMetrics()
-        .map(
-          (m) => `
-          <div class="metric-cell">
-            <span class="metric-label">${m.label}</span>
-            <span class="metric-value ${m.highlight ? "highlight" : ""}">${m.value}</span>
-          </div>`
-        )
-        .join("");
-    }
-  };
-
-  buildSliders(
-    heroSlidersEl,
-    [
-      { key: "jetStrength", label: "Opposing Jet Force f_x", min: 4.0, max: 24.0, step: 1.0, get: () => heroFluid.jetStrength },
-      { key: "nu", label: "Kinematic Viscosity ν", min: 0.0, max: 0.001, step: 0.0001, get: () => heroFluid.nu }
-    ],
-    heroFluid,
-    renderHeroFluid,
-    "hero"
-  );
-
-  if (heroToggleBtn) {
-    heroToggleBtn.addEventListener("click", () => {
-      heroRunning = !heroRunning;
-      heroToggleBtn.textContent = heroRunning ? "Pause" : "Run";
-    });
-  }
-  if (heroResetBtn) {
-    heroResetBtn.addEventListener("click", () => {
-      heroFluid.randomize();
-      heroFluid.step(20);
-      renderHeroFluid();
-    });
-  }
-
-  const handleHeroPointer = (e) => {
-    const rect = heroCanvas.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width;
-    const ny = (e.clientY - rect.top) / rect.height;
-    const dxNorm = heroLastPointer ? nx - heroLastPointer.nx : 0.04;
-    const dyNorm = heroLastPointer ? ny - heroLastPointer.ny : 0.0;
-    heroFluid.injectPointerImpulse(nx, ny, dxNorm, dyNorm);
-    heroLastPointer = { nx, ny };
-    renderHeroFluid();
-  };
-
-  if (heroCanvas) {
-    heroCanvas.addEventListener("pointerdown", (e) => {
-      heroPointerDown = true;
-      heroLastPointer = null;
-      handleHeroPointer(e);
-    });
-    heroCanvas.addEventListener("pointermove", (e) => {
-      if (heroPointerDown) handleHeroPointer(e);
-    });
-  }
-
-  // 5. Computational Laboratory (4 Verified Experiments)
+  // 4. Computational Laboratory (4 Verified Experiments)
   const canvas = document.getElementById("sim-canvas");
   const ctx = canvas.getContext("2d");
   const simTitleEl = document.getElementById("sim-title");
@@ -383,8 +298,6 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("pointerup", () => {
     pointerDown = false;
     lastPointer = null;
-    heroPointerDown = false;
-    heroLastPointer = null;
   });
   canvas.addEventListener("pointermove", (e) => {
     if (pointerDown) handleCanvasPointer(e);
@@ -400,10 +313,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const loop = (ts) => {
     if (ts - lastTick > 36) {
       lastTick = ts;
-      if (heroRunning && isVisible(heroCanvas)) {
-        heroFluid.step(1);
-        renderHeroFluid();
-      }
       if (isRunning && isVisible(canvas)) {
         if (activeKey === "ising") {
           sims.ising.step(2);
@@ -422,7 +331,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   sims.fluid.step(30);
   switchSim(activeKey);
-  renderHeroFluid();
   requestAnimationFrame(loop);
 
   // 6. Lazy-loaded Plotly.js Scientific Plots Section
@@ -555,7 +463,6 @@ document.addEventListener("DOMContentLoaded", () => {
     themeBtn.addEventListener("click", () => {
       const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       applyTheme(next);
-      renderHeroFluid();
       renderLabFrame();
       if (plotsInitialized) renderActivePlot();
     });

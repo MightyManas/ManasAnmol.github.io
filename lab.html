@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulation Lab &amp; Plots — Manas Anmol</title>
+  <meta
+    name="description"
+    content="Interactive computational physics laboratory and Plotly.js plots: 2D Navier-Stokes, 2D Ising MCMC, Hoshen-Kopelman Percolation, and SIR/SIRW dynamics."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23080c14'/%3E%3Cpath d='M16 46 L26 18 L32 34 L38 18 L48 46' stroke='%2338bdf8' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='14' r='3' fill='%23f59e0b'/%3E%3C/svg%3E"
+  />
+</head>
+<body>
+  <div class="coordinate-bg" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>MANAS ANMOL</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="research.html">Research</a>
+        <a href="lab.html" class="active">Lab</a>
+        <a href="about.html">About</a>
+        <a href="personal.html">Personal</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">
+          <span id="theme-label">MONOGRAPH</span>
+        </button>
+        <a href="index.html#contact" class="nav-cta">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="section-kicker">02 / COMPUTATIONAL LABORATORY</span>
+        <h1 class="hero-title">Interactive Simulations &amp; Plots</h1>
+        <p class="section-desc">
+          Live browser solvers and analytical benchmarks corresponding directly to my CFD, statistical
+          mechanics, quantum spin, and epidemiological models.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4-Tab Computational Laboratory -->
+    <section id="laboratory" class="section section-alt">
+      <div class="container">
+        <div class="sim-workbench lab-workbench" id="workbench">
+          <div class="workbench-header">
+            <div class="workbench-title">
+              <span class="mono-badge">LAB KERNEL</span>
+              <span id="sim-title">2D Navier-Stokes · Staggered MAC Grid</span>
+            </div>
+            <div class="workbench-controls-top">
+              <button id="sim-toggle-run" type="button" class="mini-btn">Pause</button>
+              <button id="sim-reset" type="button" class="mini-btn">Reset</button>
+            </div>
+          </div>
+
+          <div class="sim-tabs lab-tabs" role="tablist" aria-label="Laboratory experiments">
+            <button type="button" class="sim-tab active" role="tab" aria-selected="true" data-sim="fluid">01 · Navier-Stokes</button>
+            <button type="button" class="sim-tab" role="tab" aria-selected="false" data-sim="ising">02 · 2D Ising</button>
+            <button type="button" class="sim-tab" role="tab" aria-selected="false" data-sim="percolation">03 · Percolation</button>
+            <button type="button" class="sim-tab" role="tab" aria-selected="false" data-sim="sirw">04 · SIR / SIRW</button>
+          </div>
+
+          <div class="lab-body">
+            <div class="lab-visual">
+              <div class="canvas-frame">
+                <canvas id="sim-canvas" width="560" height="380"></canvas>
+                <div id="canvas-hint" class="canvas-hint">Drag across fluid to impart momentum &amp; inject dye</div>
+              </div>
+            </div>
+
+            <div class="lab-sidebar">
+              <p id="sim-explainer" class="lab-explainer"></p>
+              <div id="sim-equation" class="sim-equation"></div>
+              <div id="sim-sliders" class="sim-sliders"></div>
+              <div id="sim-metrics" class="sim-metrics lab-metrics" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scientific Plots -->
+    <section id="plots" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">SCIENTIFIC PLOTS</span>
+          <h2 class="section-title">Phase Diagrams, Residual Convergence &amp; Parameter Sweeps</h2>
+          <p class="section-desc">
+            Interactive Plotly.js figures computed live from analytical equations and numerical solvers.
+          </p>
+        </div>
+
+        <div class="plot-workbench">
+          <div class="plot-tabs" role="tablist" aria-label="Scientific figures">
+            <button type="button" class="plot-tab active" role="tab" aria-selected="true" data-plot="ns-sor">
+              01 · Navier-Stokes SOR Residual
+            </button>
+            <button type="button" class="plot-tab" role="tab" aria-selected="false" data-plot="sirw">
+              02 · SIRW Sensitivity
+            </button>
+            <button type="button" class="plot-tab" role="tab" aria-selected="false" data-plot="phase">
+              03 · Ising &amp; Percolation Phase
+            </button>
+            <button type="button" class="plot-tab" role="tab" aria-selected="false" data-plot="tfim">
+              04 · Exact 1D TFIM Energy
+            </button>
+          </div>
+
+          <div id="main-plot-controls" class="plot-inline-controls"></div>
+          <div id="main-plotly" class="plotly-box">Loading interactive Plotly.js figure…</div>
+          <p id="main-plot-caption" class="plot-caption"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Manas Anmol · IISER Pune · Computational Physics</span>
+      <span class="mono-muted" id="footer-domain">manasanmol.is-a.dev</span>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="simulations.js"></script>
+  <script src="plots.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -6,7 +6,7 @@
   <title>Manas Anmol — Computational Physics &amp; Simulation</title>
   <meta
     name="description"
-    content="Manas Anmol — BS-MS Physics (Minor: Data Science) at IISER Pune. Computational Physics, Fluid Simulation (Navier-Stokes), SIRW Epidemic Modelling, Neural Quantum States, and Percolation Theory."
+    content="Manas Anmol — BS-MS Physics (Minor: Data Science) at IISER Pune. Computational Physics, 2D Navier-Stokes CFD, SIRW Epidemic Modelling, Neural Quantum States, and Percolation Theory."
   />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -35,106 +35,109 @@
   <div class="coordinate-bg" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Top Navigation -->
+  <!-- Floating Pill Navigation -->
   <header class="site-header">
-    <div class="container nav-inner">
-      <a href="#top" class="brand-mark">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-mark">
         <span class="brand-dot" aria-hidden="true"></span>
-        <span id="brand-domain">manasanmol.is-a.dev</span>
+        <span>MANAS ANMOL</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#research">Research</a>
-        <a href="#projects">Projects</a>
-        <a href="#laboratory">Laboratory</a>
-        <a href="#plots">Plots</a>
-        <a href="#timeline">Timeline</a>
-        <a href="#about">About</a>
+        <a href="index.html" class="active">Home</a>
+        <a href="research.html">Research</a>
+        <a href="lab.html">Lab</a>
+        <a href="about.html">About</a>
         <a href="personal.html">Personal</a>
-        <a href="#cv">CV</a>
-        <a href="#contact">Contact</a>
       </nav>
 
       <div class="nav-actions">
-        <button
-          id="theme-toggle"
-          class="icon-btn"
-          type="button"
-          aria-label="Toggle Dark Lab and Light Monograph themes"
-          title="Switch between Dark Lab and Light Monograph"
-        >
-          <span class="theme-label" id="theme-label">MONOGRAPH</span>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">
+          <span id="theme-label">MONOGRAPH</span>
         </button>
+        <a href="#contact" class="nav-cta">Contact</a>
       </div>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- Hero: Academic Monograph + Live 2D Navier-Stokes (simu-stuff) Up Front -->
-    <section id="top" class="hero section">
+    <!-- Hero with Large Cutout Portrait -->
+    <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="status-pill">
             <span class="pulse-dot" aria-hidden="true"></span>
-            <span>BS-MS Physics · IISER Pune · Data Science Minor · Expected 2027</span>
+            <span>BS–MS Physics · IISER Pune · Data Science Minor · Exp. 2027</span>
           </div>
 
-          <div class="hero-identity">
-            <figure class="portrait-frame">
-              <img
-                src="assets/manas-portrait.png"
-                alt="Manas Anmol portrait"
-                width="691"
-                height="781"
-                loading="eager"
-              />
-            </figure>
-            <div>
-              <h1 class="hero-title">Manas Anmol</h1>
-              <p class="hero-headline">
-                Computational Physics, Simulation &amp; Numerical Modelling.
-              </p>
-            </div>
-          </div>
+          <h1 class="hero-title">Hi, I'm Manas Anmol</h1>
+          <p class="hero-headline">
+            Computational Physics &amp; Numerical Simulation.
+          </p>
 
           <p class="hero-bio">
-            BS-MS Physics student (Minor: Data Science) at the Indian Institute of Science Education and
-            Research (IISER Pune) with experience in Monte Carlo simulation, Eulerian fluid solvers,
-            parameter estimation, sensitivity analysis, and benchmarking numerical models against reference
-            solutions and data in <code>Python</code> and <code>C++</code>.
+            Physics undergraduate at IISER Pune turning mathematical and physical models into working
+            simulations—spanning Eulerian fluid dynamics, Monte Carlo spin &amp; percolation lattices,
+            neural quantum states, and SIRW epidemic modelling in <code>Python</code> and <code>C++</code>.
           </p>
 
           <div class="hero-cta">
-            <a href="#research" class="btn btn-primary">Research</a>
-            <a href="#projects" class="btn btn-secondary">Projects</a>
-            <a href="#laboratory" class="btn btn-secondary">Laboratory</a>
-            <a href="personal.html" class="btn btn-secondary">Personal Space →</a>
-            <a href="#cv" class="btn btn-ghost">CV</a>
-            <a id="hero-github-btn" href="https://github.com/MightyManas" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub ↗</a>
-            <a href="#contact" class="btn btn-ghost">Contact</a>
-          </div>
-
-          <div class="interests-strip" aria-label="Research Interests">
-            <span class="strip-label">RESEARCH INTERESTS</span>
-            <div class="tag-cloud">
-              <span class="tag">Computational Physics</span>
-              <span class="tag">Statistical Mechanics</span>
-              <span class="tag">Many-Body Quantum Systems</span>
-              <span class="tag">Neural Quantum States</span>
-              <span class="tag">Percolation Theory</span>
-              <span class="tag">Mathematical Epidemiology</span>
-              <span class="tag">Eulerian Fluid Dynamics</span>
-              <span class="tag">Scientific ML</span>
+            <a id="download-cv-btn" href="assets/Manas_Anmol_CV.pdf" download class="btn btn-primary">
+              Download CV ↓
+            </a>
+            <a href="lab.html" class="btn btn-secondary">Open Simulation Lab →</a>
+            <div class="social-circles">
+              <a id="hero-github-btn" href="https://github.com/MightyManas" target="_blank" rel="noopener noreferrer" class="social-circle" title="GitHub" aria-label="GitHub">GH</a>
+              <a id="hero-linkedin-btn" href="https://www.linkedin.com/in/manasanmol" target="_blank" rel="noopener noreferrer" class="social-circle" title="LinkedIn" aria-label="LinkedIn">in</a>
+              <a href="mailto:manasanmol77@gmail.com" class="social-circle" title="Email" aria-label="Email">@</a>
             </div>
           </div>
         </div>
 
-        <!-- Navier-Stokes Up Front (simu-stuff live colliding dye jets) -->
-        <aside class="sim-workbench hero-orbital" aria-label="Live 2D Navier-Stokes Colliding Dye Jets">
+        <div class="hero-portrait-stage">
+          <div class="hero-portrait-glow">
+            <img
+              class="hero-portrait-img"
+              src="assets/manas-portrait.png"
+              alt="Manas Anmol"
+              width="691"
+              height="781"
+              loading="eager"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Physics Stack Ribbon -->
+    <div class="stack-ribbon" aria-label="Core computational stack">
+      <div class="container ribbon-inner">
+        <span class="ribbon-item"><span class="ribbon-dot"></span>Python &amp; C++</span>
+        <span class="ribbon-item"><span class="ribbon-dot"></span>NumPy / SciPy</span>
+        <span class="ribbon-item"><span class="ribbon-dot"></span>PyTorch &amp; NetKet</span>
+        <span class="ribbon-item"><span class="ribbon-dot"></span>Navier-Stokes CFD</span>
+        <span class="ribbon-item"><span class="ribbon-dot"></span>Monte Carlo &amp; VMC</span>
+        <span class="ribbon-item"><span class="ribbon-dot"></span>Hoshen-Kopelman</span>
+      </div>
+    </div>
+
+    <!-- Featured Live Fluid Kernel Up Front (simu-stuff) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">FEATURED LIVE SIMULATION · SIMU-STUFF</span>
+          <h2 class="section-title">2D Incompressible Navier-Stokes (Colliding Dye Jets)</h2>
+          <p class="section-desc">
+            Running live in your browser from my staggered MAC-grid fluid solver using BFECC/MacCormack
+            advection and Red-Black SOR pressure projection. Drag across the fluid to stir momentum.
+          </p>
+        </div>
+
+        <div class="sim-workbench lab-workbench">
           <div class="workbench-header">
             <div class="workbench-title">
               <span class="mono-badge">SIMU-STUFF · CFD</span>
-              <span>2D Navier-Stokes · Colliding Dye Jets</span>
+              <span>MACGrid2D · 96×68 Staggered Grid</span>
             </div>
             <div class="workbench-controls-top">
               <button id="hero-fluid-toggle" type="button" class="mini-btn">Pause</button>
@@ -142,549 +145,70 @@
             </div>
           </div>
 
-          <div class="canvas-frame">
-            <canvas id="hero-fluid-canvas" width="480" height="340"></canvas>
-            <div class="canvas-hint" id="hero-fluid-hint">Drag across fluid to impart momentum &amp; inject dye</div>
-          </div>
-
-          <div class="sim-equation" style="margin: 4px 14px 10px;">
-            \(\partial_t \mathbf{u} + (\mathbf{u}\cdot\nabla)\mathbf{u} = -\tfrac{1}{\rho}\nabla p + \nu\nabla^2\mathbf{u} + \mathbf{f}, \quad \nabla\cdot\mathbf{u} = 0\)
-          </div>
-
-          <div class="sim-sliders" id="hero-fluid-sliders"></div>
-
-          <div class="hero-fluid-footer">
-            <a href="dossier.html?id=navier-stokes" class="meta-link">Read Navier-Stokes Dossier →</a>
-          </div>
-
-          <div class="sim-metrics" id="hero-fluid-metrics" aria-live="polite"></div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Research (Priority Order) -->
-    <section id="research" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-kicker">01 / RESEARCH</span>
-          <h2 class="section-title">Research Experience</h2>
-          <p class="section-desc">
-            Mechanistic modelling, Monte Carlo sampling, parameter identifiability, and numerical benchmarking
-            against exact and reference solutions.
-          </p>
-        </div>
-
-        <div class="research-grid">
-          <!-- 1. SIRW -->
-          <article class="dossier-card">
-            <div class="dossier-top">
-              <div>
-                <div class="dossier-kicker-row">
-                  <span class="dossier-index">01 · MS RESEARCH PROJECT</span>
-                  <span class="status-tag status-ongoing">Ongoing</span>
-                </div>
-                <h3 class="dossier-title">Wastewater-Based Epidemic Modelling (SIRW)</h3>
-                <p class="dossier-meta">IISER Pune · SIRW Transmission Dynamics &amp; Parameter Identifiability</p>
-              </div>
-              <div class="tech-pills">
-                <span class="pill">Python</span>
-                <span class="pill">SciPy</span>
-                <span class="pill">Radau ODE</span>
-              </div>
-            </div>
-
-            <div class="equation-box">
-              \[
-              \frac{dS}{dt} = -\beta_I SI - \beta_W SW, \quad
-              \frac{dI}{dt} = \beta_I SI + \beta_W SW - \gamma I, \quad
-              \frac{dW}{dt} = \xi I - \delta W
-              \]
-            </div>
-
-            <ul class="dossier-list">
-              <li>
-                Developing a mechanistic SIRW compartmental framework to study waterborne disease transmission
-                and the role of wastewater as an environmental reservoir.
-              </li>
-              <li>
-                Estimating model parameters via constrained optimisation, comparing simulated outputs with
-                available outbreak data, and constraining unidentifiable parameters using empirical literature values.
-              </li>
-              <li>
-                Comparing numerical ODE solvers (adopting implicit <code>Radau</code> for stable integration) and
-                exploring rainfall and environmental variability as drivers of temporal transmission shifts.
-              </li>
-            </ul>
-
-            <div class="dossier-footer">
-              <button type="button" class="load-sim-btn" data-load-sim="sirw">Run SIRW in Lab ↓</button>
-              <a href="dossier.html?id=sirw" class="btn btn-primary btn-sm">Read Full Dossier →</a>
-            </div>
-          </article>
-
-          <!-- 2. Neural Quantum States -->
-          <article class="dossier-card">
-            <div class="dossier-top">
-              <div>
-                <div class="dossier-kicker-row">
-                  <span class="dossier-index">02 · MANY-BODY QUANTUM SYSTEMS</span>
-                </div>
-                <h3 class="dossier-title">Neural Quantum States &amp; Variational Monte Carlo</h3>
-                <p class="dossier-meta">RBM Wavefunctions · Transverse Field Ising Model · Exact Diagonalisation</p>
-              </div>
-              <div class="tech-pills">
-                <span class="pill">Python</span>
-                <span class="pill">PyTorch</span>
-                <span class="pill">TensorFlow</span>
-                <span class="pill">NetKet</span>
-              </div>
-            </div>
-
-            <div class="equation-box">
-              \[
-              \hat{H} = -J\sum_{\langle i,j\rangle} \hat{\sigma}_i^z \hat{\sigma}_j^z - h\sum_i \hat{\sigma}_i^x, \qquad
-              \Psi_{\theta}(\boldsymbol{\sigma}) = e^{\sum_j a_j \sigma_j} \prod_k 2\cosh\!\left(b_k + \sum_j W_{kj}\sigma_j\right)
-              \]
-            </div>
-
-            <ul class="dossier-list">
-              <li>
-                Developed Restricted Boltzmann Machine (RBM) wavefunction representations for quantum spin
-                systems (<code>MightyManas/NQQs</code>).
-              </li>
-              <li>
-                Implemented Variational Monte Carlo with Metropolis-Hastings sampling to estimate ground-state
-                energies of the Transverse Field Ising Model, comparing Stochastic Reconfiguration against
-                gradient-based optimisation.
-              </li>
-              <li>
-                Benchmarked approximate neural-network wavefunction energies against Exact Diagonalisation.
-              </li>
-            </ul>
-
-            <div class="dossier-footer">
-              <a href="https://github.com/MightyManas/NQQs" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">GitHub (NQQs) ↗</a>
-              <button type="button" class="load-sim-btn" data-load-sim="ising">Explore Spin Lattice in Lab ↓</button>
-              <a href="dossier.html?id=nqs" class="btn btn-primary btn-sm">Read Full Dossier →</a>
-            </div>
-          </article>
-
-          <!-- 3. Percolation Theory -->
-          <article class="dossier-card">
-            <div class="dossier-top">
-              <div>
-                <div class="dossier-kicker-row">
-                  <span class="dossier-index">03 · STATISTICAL MECHANICS &amp; CRITICALITY</span>
-                </div>
-                <h3 class="dossier-title">Percolation Theory &amp; Criticality Analysis</h3>
-                <p class="dossier-meta">Hoshen-Kopelman Cluster Labeling · Parameter Sweeps · Finite-Size Effects</p>
-              </div>
-              <div class="tech-pills">
-                <span class="pill">C++</span>
-                <span class="pill">Python</span>
-                <span class="pill">Hoshen-Kopelman</span>
-                <span class="pill">CUDA (Exploring)</span>
-              </div>
-            </div>
-
-            <div class="equation-box">
-              \[
-              P_\infty(p) \sim (p - p_c)^{\beta} \;\; (p > p_c), \qquad
-              \xi(p) \sim |p - p_c|^{-\nu}, \qquad
-              p_c^{\text{site}}(\square) \approx 0.5927
-              \]
-            </div>
-
-            <ul class="dossier-list">
-              <li>
-                Implemented directed and undirected site percolation simulations on rectangular lattices with
-                Hoshen-Kopelman / Union-Find cluster identification (<code>MightyManas/Percolation_Python</code> &amp; C++).
-              </li>
-              <li>
-                Performed systematic parameter sweeps around \(p_c\) to study cluster-size distributions,
-                spanning probability, and finite-size effects across lattice dimensions.
-              </li>
-              <li>
-                Explored GPU acceleration of large lattice simulations using CUDA (<code>MightyManas/Percolation_Cuda</code>).
-              </li>
-            </ul>
-
-            <div class="dossier-footer">
-              <a href="https://github.com/MightyManas/Percolation_Python" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">GitHub ↗</a>
-              <button type="button" class="load-sim-btn" data-load-sim="percolation">Sweep p_c in Lab ↓</button>
-              <a href="dossier.html?id=percolation" class="btn btn-primary btn-sm">Read Full Dossier →</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Computational Projects -->
-    <section id="projects" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-kicker">02 / COMPUTATIONAL PROJECTS</span>
-          <h2 class="section-title">Fluid Solvers, Deep Learning &amp; Numerical Simulations</h2>
-          <p class="section-desc">
-            Hands-on computational code across Eulerian CFD, computer vision, differential equation modelling,
-            and C++ particle dynamics.
-          </p>
-        </div>
-
-        <div class="two-col-grid">
-          <article class="panel-card">
-            <div class="panel-head">
-              <div>
-                <span class="project-kind">CFD · EULERIAN SOLVER (simu-stuff)</span>
-                <h3>2D Incompressible Navier-Stokes Solver</h3>
-              </div>
-              <div class="tech-pills">
-                <span class="pill">Python</span>
-                <span class="pill">NumPy</span>
-                <span class="pill">MAC Grid</span>
-              </div>
-            </div>
-            <p>
-              Staggered Marker-and-Cell (<code>MACGrid2D</code>) fluid solver with BFECC/MacCormack advection,
-              viscous diffusion, and Red-Black SOR pressure-Poisson projection for colliding dye jets.
-            </p>
-            <div class="card-actions">
-              <button type="button" class="load-sim-btn" data-load-sim="fluid">Run in Lab ↓</button>
-              <a href="dossier.html?id=navier-stokes" class="meta-link">Full Dossier →</a>
-            </div>
-          </article>
-
-          <article class="panel-card">
-            <div class="panel-head">
-              <div>
-                <span class="project-kind">COMPUTER VISION · CNN (MAY 2026)</span>
-                <h3>Ninjutsu-Vision (NinjustsuNet)</h3>
-              </div>
-              <div class="tech-pills">
-                <span class="pill">Python</span>
-                <span class="pill">PyTorch</span>
-              </div>
-            </div>
-            <p>
-              Developed and trained a 13-class convolutional neural network for hand-sign image classification
-              with held-out evaluation and real-time webcam inference.
-            </p>
-            <div class="card-actions">
-              <a href="https://github.com/MightyManas/NinjustsuNet" target="_blank" rel="noopener noreferrer" class="meta-link">GitHub ↗</a>
-              <a href="dossier.html?id=ninjutsunet" class="meta-link">Full Dossier →</a>
-            </div>
-          </article>
-
-          <article class="panel-card">
-            <div class="panel-head">
-              <div>
-                <span class="project-kind">NUMERICAL WORKFLOWS</span>
-                <h3>Scientific Computing &amp; Numerical Modelling</h3>
-              </div>
-              <div class="tech-pills">
-                <span class="pill">SciPy</span>
-                <span class="pill">Jupyter</span>
-                <span class="pill">Linux</span>
-              </div>
-            </div>
-            <p>
-              Numerical methods for solving differential equations and analysing dynamical systems using Python
-              scientific libraries for optimisation, data analysis, simulation, and visualisation.
-            </p>
-          </article>
-
-          <article class="panel-card">
-            <div class="panel-head">
-              <div>
-                <span class="project-kind">C++ &amp; GRAPHICS · <span class="status-inline">ONGOING</span></span>
-                <h3>Event-Driven Particle Collisions &amp; OpenGL Sandbox</h3>
-              </div>
-              <div class="tech-pills">
-                <span class="pill">C++</span>
-                <span class="pill">OpenGL</span>
-              </div>
-            </div>
-            <p>
-              Event-driven elastic wall and discrete particle collision simulation in C++
-              (<code>particleSimulatiion.cpp</code>), alongside an ongoing OpenGL/GLAD simulation sandbox
-              (<code>heheSimu</code>).
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Computational Laboratory (4 Verified Simulations) -->
-    <section id="laboratory" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-kicker">03 / COMPUTATIONAL LABORATORY</span>
-          <h2 class="section-title">Interactive Simulation Bench</h2>
-          <p class="section-desc">
-            Live browser implementations corresponding directly to the fluid, statistical mechanics, and
-            epidemiological models in my projects.
-          </p>
-        </div>
-
-        <div class="sim-workbench lab-workbench" id="workbench">
-          <div class="workbench-header">
-            <div class="workbench-title">
-              <span class="mono-badge">LAB KERNEL</span>
-              <span id="sim-title">2D Navier-Stokes · Staggered MAC Grid</span>
-            </div>
-            <div class="workbench-controls-top">
-              <button id="sim-toggle-run" type="button" class="mini-btn">Pause</button>
-              <button id="sim-reset" type="button" class="mini-btn">Reset</button>
-            </div>
-          </div>
-
-          <div class="sim-tabs lab-tabs" role="tablist" aria-label="Laboratory experiments">
-            <button type="button" class="sim-tab active" role="tab" aria-selected="true" data-sim="fluid">01 · Navier-Stokes</button>
-            <button type="button" class="sim-tab" role="tab" aria-selected="false" data-sim="ising">02 · 2D Ising</button>
-            <button type="button" class="sim-tab" role="tab" aria-selected="false" data-sim="percolation">03 · Percolation</button>
-            <button type="button" class="sim-tab" role="tab" aria-selected="false" data-sim="sirw">04 · SIR / SIRW</button>
-          </div>
-
           <div class="lab-body">
             <div class="lab-visual">
               <div class="canvas-frame">
-                <canvas id="sim-canvas" width="560" height="380"></canvas>
-                <div id="canvas-hint" class="canvas-hint">Drag across fluid to impart momentum &amp; inject dye</div>
+                <canvas id="hero-fluid-canvas" width="560" height="380"></canvas>
+                <div class="canvas-hint" id="hero-fluid-hint">Drag across fluid to impart momentum &amp; inject dye</div>
               </div>
             </div>
 
             <div class="lab-sidebar">
-              <p id="sim-explainer" class="lab-explainer"></p>
-              <div id="sim-equation" class="sim-equation"></div>
-              <div id="sim-sliders" class="sim-sliders"></div>
-              <div id="sim-metrics" class="sim-metrics lab-metrics" aria-live="polite"></div>
+              <p class="lab-explainer">
+                Opposing horizontal jets collide with a slight vertical perturbation to trigger swirling
+                eddies inside rigid no-flux walls.
+              </p>
+              <div class="sim-equation">
+                \(\partial_t \mathbf{u} + (\mathbf{u}\cdot\nabla)\mathbf{u} = -\tfrac{1}{\rho}\nabla p + \nu\nabla^2\mathbf{u} + \mathbf{f}, \quad \nabla\cdot\mathbf{u} = 0\)
+              </div>
+              <div class="sim-sliders" id="hero-fluid-sliders"></div>
+              <div class="hero-fluid-footer" style="justify-content: space-between;">
+                <a href="dossier.html?id=navier-stokes" class="meta-link">Read Navier-Stokes Dossier →</a>
+                <a href="lab.html" class="meta-link">All 4 Lab Sims →</a>
+              </div>
+              <div class="sim-metrics lab-metrics" id="hero-fluid-metrics" aria-live="polite"></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Scientific Plots (Lazy-loaded Plotly.js) -->
-    <section id="plots" class="section">
+    <!-- Directory to Dedicated Pages -->
+    <section class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="section-kicker">04 / SCIENTIFIC PLOTS</span>
-          <h2 class="section-title">Phase Diagrams, Residual Convergence &amp; Parameter Sweeps</h2>
-          <p class="section-desc">
-            Interactive Plotly.js figures computed from analytical solutions and real numerical solvers tied to
-            my projects (lazy-loaded on scroll).
-          </p>
+          <span class="section-kicker">SITE DIRECTORY</span>
+          <h2 class="section-title">Explore Dedicated Pages</h2>
         </div>
 
-        <div class="plot-workbench">
-          <div class="plot-tabs" role="tablist" aria-label="Scientific figures">
-            <button type="button" class="plot-tab active" role="tab" aria-selected="true" data-plot="ns-sor">
-              01 · Navier-Stokes SOR Residual
-            </button>
-            <button type="button" class="plot-tab" role="tab" aria-selected="false" data-plot="sirw">
-              02 · SIRW Sensitivity
-            </button>
-            <button type="button" class="plot-tab" role="tab" aria-selected="false" data-plot="phase">
-              03 · Ising &amp; Percolation Phase
-            </button>
-            <button type="button" class="plot-tab" role="tab" aria-selected="false" data-plot="tfim">
-              04 · Exact 1D TFIM Energy
-            </button>
-          </div>
+        <div class="home-gateway-grid">
+          <a href="research.html" class="gateway-card">
+            <span class="dossier-index">01 · RESEARCH &amp; CODE</span>
+            <h3>Research &amp; Projects</h3>
+            <p>SIRW epidemiology, Neural Quantum States, Percolation theory, Navier-Stokes CFD &amp; CNNs.</p>
+            <span class="gateway-link">Open Research Page →</span>
+          </a>
 
-          <div id="main-plot-controls" class="plot-inline-controls"></div>
-          <div id="main-plotly" class="plotly-box">Scroll into view to load interactive Plotly.js figure…</div>
-          <p id="main-plot-caption" class="plot-caption"></p>
-        </div>
-      </div>
-    </section>
+          <a href="lab.html" class="gateway-card">
+            <span class="dossier-index">02 · EXPERIMENTS &amp; PLOTS</span>
+            <h3>Simulation Lab</h3>
+            <p>Interactive Navier-Stokes, 2D Ising MCMC, Percolation &amp; SIRW sims plus Plotly.js plots.</p>
+            <span class="gateway-link">Open Lab &amp; Plots →</span>
+          </a>
 
-    <!-- Timeline -->
-    <section id="timeline" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-kicker">05 / TIMELINE</span>
-          <h2 class="section-title">Academic &amp; Project Timeline</h2>
-        </div>
+          <a href="about.html" class="gateway-card">
+            <span class="dossier-index">03 · BACKGROUND &amp; CV</span>
+            <h3>About, Skills &amp; CV</h3>
+            <p>Education at IISER Pune, chronological timeline, technical proficiency matrix &amp; PDF CV.</p>
+            <span class="gateway-link">Open About &amp; CV →</span>
+          </a>
 
-        <ol class="milestone-timeline">
-          <li class="milestone-item">
-            <span class="milestone-date">2022 – Expected 2027</span>
-            <div class="milestone-content">
-              <h3>BS–MS Dual Degree in Physics (Minor: Data Science) · IISER Pune</h3>
-              <p>
-                Coursework in Quantum Mechanics I &amp; II, Statistical Mechanics, Condensed Matter Physics,
-                Nonlinear Dynamics, Statistical Learning, Deep Learning, Graph Theory, and Numerical Linear Algebra.
-                Coordinator at IPLUG (Coding &amp; Tech Club), Mimamsa Design Coordinator, Mathematics Club Design Team,
-                and Disha SNP Volunteer.
-              </p>
-            </div>
-          </li>
-          <li class="milestone-item">
-            <span class="milestone-date">Feb – May 2025</span>
-            <div class="milestone-content">
-              <h3>Percolation Theory &amp; Hoshen-Kopelman Simulations</h3>
-              <p>
-                Implemented directed and undirected 2D site percolation in Python/C++
-                (<code>Percolation_Python</code>) to study spanning probabilities and finite-size effects around
-                \(p_c \approx 0.5927\), alongside early CUDA exploration (<code>Percolation_Cuda</code>).
-              </p>
-            </div>
-          </li>
-          <li class="milestone-item">
-            <span class="milestone-date">Jun 2025</span>
-            <div class="milestone-content">
-              <h3>Neural Quantum States &amp; Variational Monte Carlo</h3>
-              <p>
-                Developed RBM neural wavefunctions (<code>NQQs</code>) for spin chains and the Transverse Field Ising
-                Model, comparing Stochastic Reconfiguration against gradient descent and Exact Diagonalisation.
-              </p>
-            </div>
-          </li>
-          <li class="milestone-item">
-            <span class="milestone-date">Spring – May 2026</span>
-            <div class="milestone-content">
-              <h3>Cosmology Presentation (PH4213) &amp; Ninjutsu-Vision CNN</h3>
-              <p>
-                Co-authored PH4213 Cosmology presentation on Inflation and Primordial Fluctuations; built 13-class
-                PyTorch real-time gesture recognition system (<code>NinjustsuNet</code>).
-              </p>
-            </div>
-          </li>
-          <li class="milestone-item">
-            <span class="milestone-date">Ongoing</span>
-            <div class="milestone-content">
-              <h3>MS Research Project: Wastewater-Based Epidemic Modelling (SIRW) &amp; CFD</h3>
-              <p>
-                Investigating SIRW transmission dynamics, parameter identifiability, and implicit Radau ODE
-                integration at IISER Pune, alongside the MAC-grid Navier-Stokes solver (<code>simu-stuff</code>)
-                and C++ particle dynamics.
-              </p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- About & Skills -->
-    <section id="about" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-kicker">06 / ABOUT &amp; SKILLS</span>
-          <h2 class="section-title">Background &amp; Technical Stack</h2>
-        </div>
-
-        <div class="about-panel about-with-photo">
-          <figure class="about-portrait">
-            <img
-              src="assets/manas-portrait.png"
-              alt="Manas Anmol"
-              width="691"
-              height="781"
-              loading="lazy"
-            />
-          </figure>
-          <div class="about-copy">
-            <p>
-              I am a BS–MS Physics student with a Data Science minor at IISER Pune (Expected 2027), originally from
-              Jaipur, Rajasthan (DAV Public School: Class XII 93.2%, Class X 86.4%). My work centers on turning
-              physical and mathematical models into verified numerical simulations—spanning Monte Carlo methods,
-              stiff differential equations, Eulerian fluid solvers, and neural-network wavefunctions.
-            </p>
-            <p>
-              On campus, I served as Coordinator for <strong>IPLUG (Coding &amp; Technology Club)</strong>, Design
-              Coordinator for <strong>Mimamsa</strong>, member of the <strong>Mathematics Club</strong> Design Team,
-              and Student Teaching Volunteer for the <strong>Disha SNP</strong> outreach programme.
-            </p>
-            <p>
-              <a href="personal.html" class="meta-link">Explore my personal space (Linux, dark fantasy writing &amp; campus life) →</a>
-            </p>
-          </div>
-        </div>
-
-        <div class="skills-matrix">
-          <article class="skill-group">
-            <h3>Programming</h3>
-            <ul class="skill-list">
-              <li><span>Python</span><span class="lvl lvl-pro">Proficient</span></li>
-              <li><span>C++</span><span class="lvl lvl-work">Working knowledge</span></li>
-              <li><span>Bash / Shell</span><span class="lvl lvl-work">Working knowledge</span></li>
-              <li><span>CUDA</span><span class="lvl lvl-exp">Currently exploring</span></li>
-            </ul>
-          </article>
-
-          <article class="skill-group">
-            <h3>Scientific Computing</h3>
-            <ul class="skill-list">
-              <li><span>NumPy &amp; SciPy</span><span class="lvl lvl-pro">Proficient</span></li>
-              <li><span>Numerical ODE Solvers</span><span class="lvl lvl-pro">Proficient</span></li>
-              <li><span>Monte Carlo Methods</span><span class="lvl lvl-pro">Proficient</span></li>
-              <li><span>Parameter Estimation &amp; Sensitivity</span><span class="lvl lvl-work">Working knowledge</span></li>
-              <li><span>Pandas &amp; Time Series</span><span class="lvl lvl-work">Working knowledge</span></li>
-            </ul>
-          </article>
-
-          <article class="skill-group">
-            <h3>Machine Learning</h3>
-            <ul class="skill-list">
-              <li><span>PyTorch</span><span class="lvl lvl-work">Working knowledge</span></li>
-              <li><span>Scikit-learn &amp; Statistical Learning</span><span class="lvl lvl-work">Working knowledge</span></li>
-              <li><span>Neural Networks &amp; CNNs</span><span class="lvl lvl-work">Working knowledge</span></li>
-              <li><span>TensorFlow</span><span class="lvl lvl-work">Working knowledge</span></li>
-            </ul>
-          </article>
-
-          <article class="skill-group">
-            <h3>Physics &amp; Modelling</h3>
-            <ul class="skill-list">
-              <li><span>Statistical Mechanics (Ising / Percolation)</span><span class="lvl lvl-pro">Proficient</span></li>
-              <li><span>Dynamical Systems &amp; SIRW Modelling</span><span class="lvl lvl-pro">Proficient</span></li>
-              <li><span>Variational Monte Carlo / NQS / NetKet</span><span class="lvl lvl-work">Working knowledge</span></li>
-              <li><span>MAC-Grid Incompressible CFD</span><span class="lvl lvl-work">Working knowledge</span></li>
-            </ul>
-          </article>
-
-          <article class="skill-group">
-            <h3>Visualization &amp; Development</h3>
-            <ul class="skill-list">
-              <li><span>Matplotlib &amp; Jupyter</span><span class="lvl lvl-pro">Proficient</span></li>
-              <li><span>LaTeX</span><span class="lvl lvl-pro">Proficient</span></li>
-              <li><span>Git / GitHub</span><span class="lvl lvl-pro">Proficient</span></li>
-              <li><span>Linux &amp; VS Code</span><span class="lvl lvl-work">Working knowledge</span></li>
-            </ul>
-          </article>
-
-          <article class="skill-group">
-            <h3>Certifications &amp; Languages</h3>
-            <ul class="skill-list">
-              <li><span>Plasma Physics &amp; Applications</span><span class="lvl lvl-work">Certified</span></li>
-              <li><span>Ethical Hacking (Introductory)</span><span class="lvl lvl-work">Certified</span></li>
-              <li><span>English</span><span class="lvl lvl-pro">Professional</span></li>
-              <li><span>Hindi</span><span class="lvl lvl-pro">Native</span></li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Prominent CV Section -->
-    <section id="cv" class="section section-alt">
-      <div class="container">
-        <div class="cv-banner">
-          <div>
-            <span class="section-kicker">07 / CURRICULUM VITAE</span>
-            <h2 class="section-title">Academic CV</h2>
-            <p class="section-desc">
-              BS–MS Physics (Minor: Data Science), IISER Pune (Expected 2027) · Computational Physics,
-              Wastewater-Based Epidemic Modelling, Neural Quantum States &amp; Percolation Theory.
-            </p>
-          </div>
-          <div class="cv-actions">
-            <a id="download-cv-btn" href="assets/Manas_Anmol_CV.pdf" download class="btn btn-primary">
-              Download CV (PDF) ↓
-            </a>
-            <button id="print-cv-btn" type="button" class="btn btn-secondary">Print Monograph</button>
-          </div>
+          <a href="personal.html" class="gateway-card">
+            <span class="dossier-index">04 · OFF-LAB</span>
+            <h3>Personal Space</h3>
+            <p>Dark fantasy writing &amp; world-building, Arch Linux / Btrfs tinkering, campus clubs &amp; outreach.</p>
+            <span class="gateway-link">Open Personal Space →</span>
+          </a>
         </div>
       </div>
     </section>
@@ -693,10 +217,10 @@
     <section id="contact" class="section">
       <div class="container contact-box">
         <div>
-          <span class="section-kicker">08 / CORRESPONDENCE</span>
-          <h2 class="section-title">Open to Research Internships &amp; Computational Physics Roles</h2>
+          <span class="section-kicker">CORRESPONDENCE</span>
+          <h2 class="section-title">Get in Touch</h2>
           <p class="section-desc">
-            Pune, India · Computational physics, scientific computing, numerical simulation, and scientific ML.
+            Pune, India · Open to computational physics, scientific computing, and research collaborations.
           </p>
         </div>
         <div class="contact-actions">
@@ -723,7 +247,6 @@
 
   <script src="config.js"></script>
   <script src="simulations.js"></script>
-  <script src="plots.js"></script>
-  <script src="app.js"></script>
+  <script src="home.js"></script>
 </body>
 </html>

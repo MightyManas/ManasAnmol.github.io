@@ -45,7 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const labBtn = document.getElementById("dossier-lab-btn");
   if (d.labTarget) {
-    labBtn.href = `index.html?sim=${encodeURIComponent(d.labTarget)}#laboratory`;
+    labBtn.href = `lab.html?sim=${encodeURIComponent(d.labTarget)}`;
     labBtn.hidden = false;
   }
 

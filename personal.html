@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Space — Manas Anmol</title>
+  <meta
+    name="description"
+    content="Personal space of Manas Anmol — Dark fantasy writing & world-building, Arch Linux tinkering, visual design, and campus life at IISER Pune."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23080c14'/%3E%3Cpath d='M16 46 L26 18 L32 34 L38 18 L48 46' stroke='%2338bdf8' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='14' r='3' fill='%23f59e0b'/%3E%3C/svg%3E"
+  />
+</head>
+<body>
+  <div class="coordinate-bg" aria-hidden="true"></div>
+  <a class="skip-link" href="#personal-main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span id="brand-domain">manasanmol.is-a.dev</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Personal space navigation">
+        <a href="index.html">← Portfolio</a>
+        <a href="index.html#research">Research</a>
+        <a href="index.html#laboratory">Laboratory</a>
+        <a href="#worldbuilding">Writing</a>
+        <a href="#systems">Linux &amp; OS</a>
+        <a href="#campus">Campus &amp; Outreach</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">
+          <span class="theme-label" id="theme-label">MONOGRAPH</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="personal-main">
+    <!-- Personal Hero -->
+    <section class="hero section">
+      <div class="container personal-hero-grid">
+        <figure class="personal-photo-card">
+          <img
+            src="assets/manas-casual.jpg"
+            alt="Manas Anmol outdoors at IISER Pune"
+            width="691"
+            height="832"
+          />
+          <figcaption class="personal-photo-caption">
+            Manas Anmol · Pune, India (from Jaipur, Rajasthan)
+          </figcaption>
+        </figure>
+
+        <div>
+          <span class="section-kicker">OFF-LAB · PERSONAL SPACE</span>
+          <h1 class="hero-title">Beyond the Equations</h1>
+          <p class="hero-headline">
+            World-building, Linux systems, student design &amp; life between Jaipur and IISER Pune.
+          </p>
+          <p class="hero-bio">
+            While the main portfolio tracks my physics simulations and academic research, this page is a
+            quieter space for the things I spend time on outside problem sets: writing dark fantasy, tinkering
+            with Linux internals and filesystems, designing visuals for campus events, and teaching science.
+          </p>
+
+          <div class="hero-cta">
+            <a href="index.html" class="btn btn-primary">← Back to Physics Portfolio</a>
+            <a id="personal-github-btn" href="https://github.com/MightyManas" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub ↗</a>
+            <a href="index.html#contact" class="btn btn-ghost">Contact</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Writing & Systems -->
+    <section id="worldbuilding" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">01 / CREATIVE &amp; SYSTEMS</span>
+          <h2 class="section-title">Dark Fantasy Writing &amp; Linux Tinkering</h2>
+        </div>
+
+        <div class="two-col-grid">
+          <article class="panel-card">
+            <div class="panel-head">
+              <div>
+                <span class="project-kind">CREATIVE WRITING</span>
+                <h3>Dark Fantasy Writing &amp; World-Building</h3>
+              </div>
+              <div class="tech-pills">
+                <span class="pill">Fiction</span>
+                <span class="pill">Lore</span>
+              </div>
+            </div>
+            <p>
+              Outside numerical models, I enjoy writing dark fantasy and building fictional worlds—crafting
+              histories, political fractures, magic systems with strict costs, and atmospheric character arcs.
+            </p>
+            <div class="personal-note-box">
+              <strong>Notebook Shelf:</strong> You can drop short excerpts, chapter links, or world-building
+              notes directly here in <code>personal.html</code> whenever you want to share them publicly.
+            </div>
+          </article>
+
+          <article id="systems" class="panel-card">
+            <div class="panel-head">
+              <div>
+                <span class="project-kind">OPERATING SYSTEMS &amp; OPEN SOURCE</span>
+                <h3>Linux Systems &amp; Low-Level Tinkering</h3>
+              </div>
+              <div class="tech-pills">
+                <span class="pill">Arch Linux</span>
+                <span class="pill">Linux Mint</span>
+                <span class="pill">Btrfs</span>
+                <span class="pill">GRUB</span>
+              </div>
+            </div>
+            <p>
+              Interested in systems-level understanding of Linux and operating systems—partition layouts,
+              bootloaders (<code>GRUB</code>), copy-on-write filesystems (<code>Btrfs</code>), shell automation
+              in <code>Bash</code>, and open-source scientific tooling.
+            </p>
+            <div class="personal-note-box">
+              <strong>Environment:</strong> Comfortable working across Linux CLI workflows, Git, LaTeX, and
+              building open-source scientific utilities.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Campus Leadership, Design & Outreach -->
+    <section id="campus" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">02 / CAMPUS LIFE &amp; OUTREACH</span>
+          <h2 class="section-title">IISER Pune Clubs, Design &amp; Teaching</h2>
+        </div>
+
+        <div class="two-col-grid">
+          <article class="panel-card">
+            <div class="panel-head">
+              <div>
+                <span class="project-kind">TECHNICAL COMMUNITY · IISER PUNE</span>
+                <h3>Coordinator — IPLUG, Coding &amp; Technology Club</h3>
+              </div>
+            </div>
+            <p>
+              Coordinated technical activities, coding sessions, and student-led events. Participated in
+              applicant interviews and coordinator selection, working with student teams to organise club
+              programming.
+            </p>
+          </article>
+
+          <article class="panel-card">
+            <div class="panel-head">
+              <div>
+                <span class="project-kind">VISUAL DESIGN · IISER PUNE</span>
+                <h3>Design Coordinator (Mimamsa) &amp; Mathematics Club Design Team</h3>
+              </div>
+            </div>
+            <p>
+              Coordinated design-related activities and visual organisation for Mimamsa institute events, and
+              contributed visual material and design work for the Mathematics Club.
+            </p>
+          </article>
+
+          <article class="panel-card">
+            <div class="panel-head">
+              <div>
+                <span class="project-kind">OUTREACH · IISER PUNE</span>
+                <h3>Student Teaching Volunteer — Disha, SNP Programme</h3>
+              </div>
+            </div>
+            <p>
+              Volunteered in the Disha SNP programme, contributing to classroom teaching and science education
+              outreach activities for students.
+            </p>
+          </article>
+
+          <article class="panel-card">
+            <div class="panel-head">
+              <div>
+                <span class="project-kind">LANGUAGES &amp; ROOTS</span>
+                <h3>Jaipur → Pune</h3>
+              </div>
+            </div>
+            <p>
+              Completed schooling at DAV Public School, Jaipur (Rajasthan) before moving to Pune for the BS–MS
+              programme at IISER Pune. Fluent in English (Professional) and Hindi (Native).
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Manas Anmol · Personal Space · <a href="index.html" class="meta-link">Portfolio</a></span>
+      <span class="mono-muted" id="footer-domain">manasanmol.is-a.dev</span>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="personal.js"></script>
+</body>
+</html>

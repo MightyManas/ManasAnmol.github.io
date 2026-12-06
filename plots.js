@@ -121,33 +121,7 @@
     };
   }
 
-  // 3. Numerical Convergence: Euler O(dt) vs RK4 O(dt^4) on dy/dt = -y, y(0) = 1 at T = 2
-  function computeOdeConvergence() {
-    const T = 2.0;
-    const exact = Math.exp(-T);
-    const dts = [0.5, 0.25, 0.125, 0.0625, 0.03125, 0.015625];
-    const eulerErr = [];
-    const rk4Err = [];
-
-    for (const dt of dts) {
-      const steps = Math.round(T / dt);
-      let ye = 1.0;
-      let yr = 1.0;
-      for (let i = 0; i < steps; i++) {
-        ye = ye - dt * ye;
-        const k1 = -yr;
-        const k2 = -(yr + 0.5 * dt * k1);
-        const k3 = -(yr + 0.5 * dt * k2);
-        const k4 = -(yr + dt * k3);
-        yr = yr + (dt / 6.0) * (k1 + 2 * k2 + 2 * k3 + k4);
-      }
-      eulerErr.push(Math.abs(ye - exact));
-      rk4Err.push(Math.abs(yr - exact));
-    }
-    return { dts, eulerErr, rk4Err };
-  }
-
-  // 4. Exact 1D Transverse Field Ising Model ground-state energy per spin e0(h/J)
+  // 3. Exact 1D Transverse Field Ising Model ground-state energy per spin e0(h/J)
   function computeTfimEnergyCurve() {
     const hs = [];
     const e0s = [];
@@ -192,26 +166,6 @@
       divs.push(sim.avgDiv);
     }
     return { iters, divs };
-  }
-
-  // 6. Cosmology Press-Schechter PBH Gaussian tail fraction erfc(delta_c / sqrt(2)*sigma)
-  function erfcApprox(x) {
-    const t = 1.0 / (1.0 + 0.3275911 * Math.abs(x));
-    const poly =
-      t * (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429))));
-    const res = poly * Math.exp(-x * x);
-    return x >= 0 ? res : 2.0 - res;
-  }
-
-  function computePbhTailCurve(deltaC = 0.45) {
-    const sigmas = [];
-    const betas = [];
-    for (let s = 0.03; s <= 0.25; s += 0.005) {
-      sigmas.push(Number(s.toFixed(3)));
-      const b = 0.5 * erfcApprox(deltaC / (Math.SQRT2 * s));
-      betas.push(Math.max(b, 1e-30));
-    }
-    return { sigmas, betas };
   }
 
   async function renderPlot(containerId, plotType, params = {}) {
@@ -275,35 +229,6 @@
         `SIRW Coupled Dynamics (R₀_eff = ${data.r0.toFixed(2)}, β_W=${bW.toFixed(2)}, δ=${delta.toFixed(2)})`,
         "Time t (days)",
         "Compartment Fraction / Normalized Load"
-      );
-    } else if (plotType === "convergence") {
-      const { dts, eulerErr, rk4Err } = computeOdeConvergence();
-      traces = [
-        {
-          x: dts,
-          y: eulerErr,
-          name: "Forward Euler O(Δt)",
-          type: "scatter",
-          mode: "lines+markers",
-          line: { color: th.amber, width: 2.2 }
-        },
-        {
-          x: dts,
-          y: rk4Err,
-          name: "Runge-Kutta 4 O(Δt⁴)",
-          type: "scatter",
-          mode: "lines+markers",
-          line: { color: th.cyan, width: 2.5 }
-        }
-      ];
-      layout = baseLayout(
-        "Solver Convergence Benchmark: dy/dt = -y at t = 2.0",
-        "Step Size Δt (log)",
-        "Global Error |y_num - e⁻²| (log)",
-        {
-          xaxis: { type: "log", autorange: "reversed", title: "Step Size Δt", gridcolor: th.grid },
-          yaxis: { type: "log", title: "Absolute Error", gridcolor: th.grid }
-        }
       );
     } else if (plotType === "tfim") {
       const { hs, e0s } = computeTfimEnergyCurve();
@@ -371,46 +296,6 @@
         "SOR Sweep Count",
         "Mean Divergence Residual ⟨|∇·u|⟩ (log)",
         { yaxis: { type: "log", title: "Mean |∇·u|", gridcolor: th.grid } }
-      );
-    } else if (plotType === "pbh") {
-      const dc = params.deltaC ?? 0.45;
-      const { sigmas, betas } = computePbhTailCurve(dc);
-      traces = [
-        {
-          x: sigmas,
-          y: betas,
-          name: `Press-Schechter β(σ) for δ_c = ${dc.toFixed(2)}`,
-          type: "scatter",
-          mode: "lines",
-          line: { color: th.amber, width: 2.5 }
-        }
-      ];
-      layout = baseLayout(
-        "Primordial Black Hole Collapse Fraction (Gaussian Tail Sensitivity)",
-        "Fluctuation RMS Amplitude σ(M)",
-        "Collapse Fraction β(M) (log)",
-        { yaxis: { type: "log", range: [-15, 0], title: "β(M)", gridcolor: th.grid } }
-      );
-    } else if (plotType === "softmax") {
-      const T = params.temp ?? 1.0;
-      const logits = [3.2, 1.8, 0.9, 0.2, -0.4];
-      const classes = ["Tiger", "Snake", "Ram", "Boar", "Other"];
-      const exps = logits.map((z) => Math.exp(z / T));
-      const sum = exps.reduce((a, b) => a + b, 0);
-      const probs = exps.map((e) => e / sum);
-      traces = [
-        {
-          x: classes,
-          y: probs,
-          type: "bar",
-          marker: { color: [th.cyan, th.slate, th.slate, th.slate, th.slate] }
-        }
-      ];
-      layout = baseLayout(
-        `Interactive Softmax Temperature Calibration (T = ${T.toFixed(2)}, Illustrative Logits)`,
-        "Hand-Sign Class",
-        "Predicted Probability p_i",
-        { yaxis: { range: [0, 1], title: "Probability", gridcolor: th.grid } }
       );
     }
 

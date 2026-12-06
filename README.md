@@ -3,14 +3,12 @@
 Personal academic and computational physics portfolio for **Manas Anmol** (BS-MS Physics, Minor: Data Science, IISER Pune).
 
 Features live client-side physics simulation engines, lazy-loaded Plotly.js scientific plots, and dedicated project dossier pages:
-1. **Orbital N-Body Gravity (Velocity-Verlet)** — Keplerian, 3-Body Figure-8, and Binary systems with energy drift diagnostics & reduced-motion support.
+1. **2D Incompressible Navier-Stokes (`simu-stuff`)** — featured up front in the hero and laboratory: staggered MAC grid with BFECC/MacCormack advection, viscous diffusion, and Red-Black SOR pressure projection.
 2. **2D Ising Model (Metropolis-Hastings MCMC)** — interactive spin lattice with live $|M|/N$, $E/N$, and regime detection around $T_c \approx 2.269$.
 3. **2D Site Percolation (Hoshen-Kopelman Union-Find)** — sweep occupation probability $p$ across $p_c \approx 0.5927$, observe spanning cluster formation, and inspect $S_{\max}/N$.
 4. **SIR / SIRW Wastewater-Epidemic Model (RK4 ODE Solver)** — coupled $S, I, R, W$ integration with environmental pathogen reservoir and seasonal rainfall forcing.
-5. **2D Coherent Wave Interference** — multi-source superposition with adjustable $\lambda$, separation $d$, and phase $\Delta\phi$.
-6. **2D Incompressible Navier-Stokes (`simu-stuff`)** — staggered MAC grid with BFECC/MacCormack advection, viscous diffusion, and Red-Black SOR pressure projection.
 
-Dedicated technical dossier pages (`dossier.html?id=<slug>`) cover `sirw`, `nqs`, `percolation`, `navier-stokes`, `cosmology`, and `ninjutsunet`, and the academic CV PDF is served from `assets/Manas_Anmol_CV.pdf`.
+Dedicated technical dossier pages (`dossier.html?id=<slug>`) cover `navier-stokes`, `sirw`, `nqs`, `percolation`, and `ninjutsunet`, and the academic CV PDF is served from `assets/Manas_Anmol_CV.pdf`.
 
 ---
 

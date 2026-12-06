@@ -81,44 +81,13 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("load", renderMath);
   setTimeout(renderMath, 350);
 
-  // Interactive Plotly figure
+  // Interactive Plotly figure (only if dossier defines a real scientific plot)
+  const figSection = document.getElementById("d-figure-section");
   const plotParams = {};
   const controlsHost = document.getElementById("dossier-plot-controls");
-  document.getElementById("d-plot-caption").textContent = d.plotConfig.caption;
-
-  (d.plotConfig.controls || []).forEach((ctrl) => {
-    plotParams[ctrl.key] = ctrl.value;
-    const row = document.createElement("div");
-    row.className = "slider-row";
-
-    const label = document.createElement("label");
-    label.htmlFor = `dctrl-${ctrl.key}`;
-    label.textContent = ctrl.label;
-
-    const valSpan = document.createElement("span");
-    valSpan.className = "slider-val";
-    valSpan.textContent = ctrl.value.toFixed(2);
-
-    const input = document.createElement("input");
-    input.type = "range";
-    input.id = `dctrl-${ctrl.key}`;
-    input.min = ctrl.min;
-    input.max = ctrl.max;
-    input.step = ctrl.step;
-    input.value = ctrl.value;
-
-    input.addEventListener("input", () => {
-      const v = parseFloat(input.value);
-      valSpan.textContent = v.toFixed(2);
-      plotParams[ctrl.key] = v;
-      window.SciPlots.renderPlot("dossier-plot", d.plotConfig.type, plotParams);
-    });
-
-    row.append(label, valSpan, input);
-    controlsHost.appendChild(row);
-  });
 
   const drawDossierPlot = () => {
+    if (!d.plotConfig) return;
     const plotBox = document.getElementById("dossier-plot");
     if (plotBox && plotBox.textContent.includes("Loading")) {
       plotBox.textContent = "";
@@ -128,19 +97,57 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   };
 
-  if ("IntersectionObserver" in window) {
-    const obs = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          obs.disconnect();
-          drawDossierPlot();
-        }
-      },
-      { rootMargin: "160px" }
-    );
-    obs.observe(document.getElementById("d-figure-section"));
+  if (!d.plotConfig) {
+    if (figSection) figSection.hidden = true;
   } else {
-    drawDossierPlot();
+    document.getElementById("d-plot-caption").textContent = d.plotConfig.caption;
+
+    (d.plotConfig.controls || []).forEach((ctrl) => {
+      plotParams[ctrl.key] = ctrl.value;
+      const row = document.createElement("div");
+      row.className = "slider-row";
+
+      const label = document.createElement("label");
+      label.htmlFor = `dctrl-${ctrl.key}`;
+      label.textContent = ctrl.label;
+
+      const valSpan = document.createElement("span");
+      valSpan.className = "slider-val";
+      valSpan.textContent = ctrl.value.toFixed(2);
+
+      const input = document.createElement("input");
+      input.type = "range";
+      input.id = `dctrl-${ctrl.key}`;
+      input.min = ctrl.min;
+      input.max = ctrl.max;
+      input.step = ctrl.step;
+      input.value = ctrl.value;
+
+      input.addEventListener("input", () => {
+        const v = parseFloat(input.value);
+        valSpan.textContent = v.toFixed(2);
+        plotParams[ctrl.key] = v;
+        window.SciPlots.renderPlot("dossier-plot", d.plotConfig.type, plotParams);
+      });
+
+      row.append(label, valSpan, input);
+      controlsHost.appendChild(row);
+    });
+
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            obs.disconnect();
+            drawDossierPlot();
+          }
+        },
+        { rootMargin: "160px" }
+      );
+      obs.observe(figSection);
+    } else {
+      drawDossierPlot();
+    }
   }
 
   if (themeBtn) {

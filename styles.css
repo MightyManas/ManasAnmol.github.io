@@ -507,7 +507,7 @@ html[data-theme="light"] .btn-primary {
   padding: 12px 14px 8px;
 }
 
-#hero-orbital-canvas,
+#hero-fluid-canvas,
 #sim-canvas {
   display: block;
   width: 100%;
@@ -517,12 +517,18 @@ html[data-theme="light"] .btn-primary {
   cursor: crosshair;
 }
 
-#hero-orbital-canvas {
-  aspect-ratio: 460 / 300;
+#hero-fluid-canvas {
+  aspect-ratio: 480 / 340;
 }
 
 #sim-canvas {
   aspect-ratio: 560 / 380;
+}
+
+.hero-fluid-footer {
+  padding: 0 16px 12px;
+  display: flex;
+  justify-content: flex-end;
 }
 
 .canvas-hint {
@@ -536,7 +542,7 @@ html[data-theme="light"] .btn-primary {
 /* Lab Tabs & Layout */
 .lab-tabs {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   border-bottom: 1px solid var(--border);
   background: var(--bg-alt);
 }
@@ -1161,7 +1167,7 @@ html[data-theme="light"] .btn-primary {
   }
 
   .lab-tabs {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .skills-matrix {

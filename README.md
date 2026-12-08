@@ -14,7 +14,7 @@ Dedicated technical dossier pages (`dossier.html?id=<slug>`) cover `navier-stoke
 
 ## 1. Personalize Your Links (`config.js`)
 
-[`config.js`](config.js) is pre-configured with your GitHub (`https://github.com/MightyManas`) and `manasanmol.is-a.dev`. Double-check your LinkedIn URL slug (`links.linkedin`) before deploying if needed.
+[`config.js`](config.js) is configured with your GitHub (`https://github.com/MightyManas`), LinkedIn (`https://www.linkedin.com/in/manas-anmol-0995a1189/`), and `manasanmol.is-a.dev`.
 
 ---
 

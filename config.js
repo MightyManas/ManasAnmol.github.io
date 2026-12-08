@@ -11,7 +11,7 @@ window.SITE_CONFIG = {
   cvPdf: "assets/Manas_Anmol_CV.pdf",
   links: {
     github: "https://github.com/MightyManas",
-    linkedin: "https://www.linkedin.com/in/manasanmol", // Verify/update your LinkedIn URL slug
+    linkedin: "https://www.linkedin.com/in/manas-anmol-0995a1189/",
     orcid: "", // Optional: add ORCID URL if you have one
     scholar: "" // Optional: add Google Scholar URL if you have one
   }

@@ -109,9 +109,9 @@ window.PERSONAL_DATA = {
   // Open expandable shelves for adding your own writing, quotes, or tinkering logs later
   openSlots: [
     {
-      kicker: "WORLD-BUILDING & FICTION",
-      title: "Dark Fantasy Writing Shelf",
-      body: "Space reserved for short story drafts, magic-system rules, character sketches, or chapter links."
+      kicker: "STORIES, POEMS & WORLD-BUILDING",
+      title: "Writing Shelf",
+      body: "Space reserved for short stories, poems, fantasy drafts, or chapter links."
     },
     {
       kicker: "NOTES & QUOTES",

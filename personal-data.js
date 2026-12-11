@@ -44,6 +44,41 @@ window.PERSONAL_DATA = {
       isbn: "9780316362474",
       note: ""
     },
+    {
+      title: "1984",
+      author: "George Orwell",
+      status: "read",
+      statusLabel: "Read",
+      isbn: "9780451524935",
+      olid: "OL26636184M",
+      note: ""
+    },
+    {
+      title: "Animal Farm",
+      author: "George Orwell",
+      status: "read",
+      statusLabel: "Read",
+      isbn: "9780451526342",
+      olid: "OL7577246M",
+      note: ""
+    },
+    {
+      title: "Great Expectations",
+      author: "Charles Dickens",
+      status: "read",
+      statusLabel: "Read",
+      isbn: "9780141439563",
+      olid: "OL43721591M",
+      note: ""
+    },
+    {
+      title: "Dharmayoddha Kalki: Avatar of Vishnu",
+      author: "Kevin Missal",
+      status: "read",
+      statusLabel: "Read",
+      isbn: "9788193503300",
+      note: "Kalki Trilogy · Book 1"
+    },
 
     // --- CURRENTLY READING ---
     {

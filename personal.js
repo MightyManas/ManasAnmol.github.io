@@ -1,9 +1,9 @@
 /**
- * Personal Space Controller — Theme Sync, Reading Shelf w/ Covers, Series, Games & Slots
+ * Personal Space Controller — Bookshelf, Series & Games w/ Thumbnails, Review Slots & Poetry
  */
 document.addEventListener("DOMContentLoaded", () => {
   const cfg = window.SITE_CONFIG || {};
-  const data = window.PERSONAL_DATA || { books: [], series: [], games: [], openSlots: [] };
+  const data = window.PERSONAL_DATA || { books: [], series: [], games: [], poems: [], openSlots: [] };
 
   if (cfg.domain) {
     const foot = document.getElementById("footer-domain");
@@ -29,8 +29,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Fallback typographic book cover SVG if Open Library thumbnail is offline/missing
-  const makeFallbackCover = (title, author) => {
+  // Fallback typographic cover SVG if remote thumbnail fails
+  const makeFallbackCover = (title, subtitle) => {
     const esc = (s) =>
       String(s || "")
         .replace(/&/g, "&amp;")
@@ -51,7 +51,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const textEls = lines
       .slice(0, 4)
-      .map((ln, idx) => `<text x="20" y="${78 + idx * 24}" fill="#e2e8f0" font-family="Georgia, serif" font-size="16" font-weight="600">${ln}</text>`)
+      .map(
+        (ln, idx) =>
+          `<text x="20" y="${78 + idx * 24}" fill="#e2e8f0" font-family="Georgia, serif" font-size="16" font-weight="600">${ln}</text>`
+      )
       .join("");
 
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="300" viewBox="0 0 200 300">
@@ -59,9 +62,21 @@ document.addEventListener("DOMContentLoaded", () => {
       <rect x="0" y="0" width="12" height="300" fill="#38bdf8" fill-opacity="0.35"/>
       <rect x="18" y="18" width="164" height="264" fill="none" stroke="#38bdf8" stroke-opacity="0.25"/>
       ${textEls}
-      <text x="20" y="255" fill="#94a3b8" font-family="monospace" font-size="11">${esc(author).slice(0, 24)}</text>
+      <text x="20" y="255" fill="#94a3b8" font-family="monospace" font-size="11">${esc(subtitle).slice(0, 24)}</text>
     </svg>`;
     return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+  };
+
+  const makeReviewBox = (reviewText) => {
+    const box = document.createElement("p");
+    if (reviewText && reviewText.trim()) {
+      box.className = "review-slot review-filled";
+      box.textContent = reviewText.trim();
+    } else {
+      box.className = "review-slot review-empty";
+      box.textContent = "Short review space…";
+    }
+    return box;
   };
 
   // Render Bookshelf
@@ -98,6 +113,7 @@ document.addEventListener("DOMContentLoaded", () => {
       img.className = "book-cover";
       img.alt = `${book.title} cover`;
       img.loading = "lazy";
+      img.referrerPolicy = "no-referrer";
       const primarySrc = book.isbn
         ? `https://covers.openlibrary.org/b/isbn/${book.isbn}-M.jpg?default=false`
         : book.olid
@@ -137,6 +153,7 @@ document.addEventListener("DOMContentLoaded", () => {
         meta.appendChild(noteEl);
       }
 
+      meta.appendChild(makeReviewBox(book.review));
       card.append(coverWrap, meta);
       booksGrid.appendChild(card);
     });
@@ -156,37 +173,55 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Render Series & Games
-  const seriesList = document.getElementById("series-list");
-  if (seriesList) {
-    seriesList.innerHTML = data.series
-      .map(
-        (s) => `
-      <li class="media-item">
-        <div>
-          <strong>${s.title}</strong>
-          <span class="media-sub">${s.kind}${s.note ? ` · ${s.note}` : ""}</span>
-        </div>
-        ${s.pinned ? '<span class="lvl lvl-exp">Pinned Fav</span>' : ""}
-      </li>`
-      )
-      .join("");
-  }
+  // Render Series & Games with Thumbnails & Review Slots
+  const renderMediaList = (hostId, items, subKey, isSeries = false) => {
+    const host = document.getElementById(hostId);
+    if (!host) return;
+    host.innerHTML = "";
 
-  const gamesList = document.getElementById("games-list");
-  if (gamesList) {
-    gamesList.innerHTML = data.games
-      .map(
-        (g) => `
-      <li class="media-item">
-        <div>
-          <strong>${g.title}</strong>
-          <span class="media-sub">${g.genre}${g.note ? ` · ${g.note}` : ""}</span>
-        </div>
-      </li>`
-      )
-      .join("");
-  }
+    items.forEach((item) => {
+      const li = document.createElement("li");
+      li.className = "media-item media-with-thumb";
+
+      const thumb = document.createElement("img");
+      thumb.className = "media-thumb";
+      thumb.alt = `${item.title} thumbnail`;
+      thumb.loading = "lazy";
+      thumb.referrerPolicy = "no-referrer";
+      thumb.addEventListener("error", () => {
+        thumb.src = makeFallbackCover(item.title, item[subKey]);
+      });
+      thumb.src = item.thumb || makeFallbackCover(item.title, item[subKey]);
+
+      const body = document.createElement("div");
+      body.className = "media-body";
+
+      const topRow = document.createElement("div");
+      topRow.className = "media-top";
+      const titleGroup = document.createElement("div");
+      const strong = document.createElement("strong");
+      strong.textContent = item.title;
+      const sub = document.createElement("span");
+      sub.className = "media-sub";
+      sub.textContent = item[subKey] || "";
+      titleGroup.append(strong, sub);
+      topRow.appendChild(titleGroup);
+
+      if (isSeries && item.pinned) {
+        const pin = document.createElement("span");
+        pin.className = "lvl lvl-exp";
+        pin.textContent = "Pinned Fav";
+        topRow.appendChild(pin);
+      }
+
+      body.append(topRow, makeReviewBox(item.review));
+      li.append(thumb, body);
+      host.appendChild(li);
+    });
+  };
+
+  renderMediaList("series-list", data.series, "kind", true);
+  renderMediaList("games-list", data.games, "genre", false);
 
   // Render Poetry
   const poetryGrid = document.getElementById("poetry-grid");

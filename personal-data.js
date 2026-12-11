@@ -1,5 +1,5 @@
 /**
- * Personal Space Data — Edit this file anytime to add books, reviews, series, games, or writing notes.
+ * Personal Space Data — Edit this file anytime to add books, reviews, series, games, or poems.
  */
 window.PERSONAL_DATA = {
   books: [
@@ -10,7 +10,7 @@ window.PERSONAL_DATA = {
       status: "read",
       statusLabel: "Read",
       isbn: "9780575077850",
-      note: "" // Add your short thoughts/rating here anytime
+      review: ""
     },
     {
       title: "Best Served Cold",
@@ -18,7 +18,7 @@ window.PERSONAL_DATA = {
       status: "read",
       statusLabel: "Read",
       isbn: "9780316044967",
-      note: ""
+      review: ""
     },
     {
       title: "Dune (Books I & II)",
@@ -26,7 +26,8 @@ window.PERSONAL_DATA = {
       status: "read",
       statusLabel: "Read",
       isbn: "9780441172665",
-      note: "Dune & Dune Messiah"
+      note: "Dune & Dune Messiah",
+      review: ""
     },
     {
       title: "Red Rising Trilogy",
@@ -34,7 +35,7 @@ window.PERSONAL_DATA = {
       status: "read",
       statusLabel: "Read",
       isbn: "9780345539786",
-      note: ""
+      review: ""
     },
     {
       title: "Kings of the Wyld",
@@ -42,7 +43,7 @@ window.PERSONAL_DATA = {
       status: "read",
       statusLabel: "Read",
       isbn: "9780316362474",
-      note: ""
+      review: ""
     },
     {
       title: "1984",
@@ -51,7 +52,7 @@ window.PERSONAL_DATA = {
       statusLabel: "Read",
       isbn: "9780451524935",
       olid: "OL26636184M",
-      note: ""
+      review: ""
     },
     {
       title: "Animal Farm",
@@ -60,7 +61,7 @@ window.PERSONAL_DATA = {
       statusLabel: "Read",
       isbn: "9780451526342",
       olid: "OL7577246M",
-      note: ""
+      review: ""
     },
     {
       title: "Great Expectations",
@@ -69,7 +70,7 @@ window.PERSONAL_DATA = {
       statusLabel: "Read",
       isbn: "9780141439563",
       olid: "OL43721591M",
-      note: ""
+      review: ""
     },
     {
       title: "Dharmayoddha Kalki: Avatar of Vishnu",
@@ -77,7 +78,8 @@ window.PERSONAL_DATA = {
       status: "read",
       statusLabel: "Read",
       isbn: "9788193503300",
-      note: "Kalki Trilogy · Book 1"
+      note: "Kalki Trilogy · Book 1",
+      review: ""
     },
 
     // --- CURRENTLY READING ---
@@ -87,7 +89,7 @@ window.PERSONAL_DATA = {
       status: "reading",
       statusLabel: "Reading",
       isbn: "9780099981909",
-      note: ""
+      review: ""
     },
     {
       title: "The Way of Kings",
@@ -95,7 +97,7 @@ window.PERSONAL_DATA = {
       status: "reading",
       statusLabel: "Reading",
       isbn: "9780765365279",
-      note: ""
+      review: ""
     },
 
     // --- UP NEXT ---
@@ -106,7 +108,7 @@ window.PERSONAL_DATA = {
       statusLabel: "Up Next",
       isbn: "9798217287161",
       olid: "OL60638628M",
-      note: ""
+      review: ""
     },
     {
       title: "Mistborn: The Final Empire",
@@ -114,7 +116,7 @@ window.PERSONAL_DATA = {
       status: "upnext",
       statusLabel: "Up Next",
       isbn: "9780765311788",
-      note: ""
+      review: ""
     },
     {
       title: "Assassin's Apprentice",
@@ -122,26 +124,73 @@ window.PERSONAL_DATA = {
       status: "upnext",
       statusLabel: "Up Next",
       isbn: "9780553573398",
-      note: ""
+      review: ""
     }
   ],
 
   series: [
-    { title: "Fullmetal Alchemist: Brotherhood", kind: "Anime", pinned: true, note: "" },
-    { title: "Naruto", kind: "Anime", pinned: true, note: "" },
-    { title: "Star Wars", kind: "Sci-Fi Saga", pinned: true, note: "" }
+    {
+      title: "Fullmetal Alchemist: Brotherhood",
+      kind: "Anime",
+      pinned: true,
+      thumb: "https://upload.wikimedia.org/wikipedia/en/9/9d/Fullmetal123.jpg",
+      review: ""
+    },
+    {
+      title: "Naruto",
+      kind: "Anime",
+      pinned: true,
+      thumb: "https://upload.wikimedia.org/wikipedia/en/9/94/NarutoCoverTankobon1.jpg",
+      review: ""
+    },
+    {
+      title: "Star Wars",
+      kind: "Sci-Fi Saga",
+      pinned: true,
+      thumb: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Star_wars2.svg/330px-Star_wars2.svg.png",
+      review: ""
+    }
   ],
 
   games: [
-    { title: "The Witcher 3: Wild Hunt", genre: "Action RPG", note: "" },
-    { title: "Cyberpunk 2077", genre: "Action RPG", note: "" },
-    { title: "Clair Obscur: Expedition 33", genre: "Turn-Based RPG", note: "" },
-    { title: "The Last of Us Part II", genre: "Story Action", note: "" },
-    { title: "Minecraft", genre: "Sandbox", note: "" },
-    { title: "Valorant", genre: "Tactical FPS", note: "" }
+    {
+      title: "The Witcher 3: Wild Hunt",
+      genre: "Action RPG",
+      thumb: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/The_Witcher_3_-_Standard_Edition_Unboxing_%28Official_Trailer%29_cover.jpg/330px-The_Witcher_3_-_Standard_Edition_Unboxing_%28Official_Trailer%29_cover.jpg",
+      review: ""
+    },
+    {
+      title: "Cyberpunk 2077",
+      genre: "Action RPG",
+      thumb: "https://upload.wikimedia.org/wikipedia/en/9/9f/Cyberpunk_2077_box_art.jpg",
+      review: ""
+    },
+    {
+      title: "Clair Obscur: Expedition 33",
+      genre: "Turn-Based RPG",
+      thumb: "https://upload.wikimedia.org/wikipedia/en/5/5a/Clair_Obscur%2C_Expedition_33_Cover_1.webp",
+      review: ""
+    },
+    {
+      title: "The Last of Us Part II",
+      genre: "Story Action",
+      thumb: "https://upload.wikimedia.org/wikipedia/en/4/4f/TLOU_P2_Box_Art_2.png",
+      review: ""
+    },
+    {
+      title: "Minecraft",
+      genre: "Sandbox",
+      thumb: "https://upload.wikimedia.org/wikipedia/commons/a/a9/Minecraft_Creeper_%28Crop%29.png",
+      review: ""
+    },
+    {
+      title: "Valorant",
+      genre: "Tactical FPS",
+      thumb: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Valorant_logo_-_pink_color_version.svg/330px-Valorant_logo_-_pink_color_version.svg.png",
+      review: ""
+    }
   ],
 
-  // Poems (add new poems directly to this list anytime)
   poems: [
     {
       title: "रंग और यारी (Holi)",
@@ -202,7 +251,6 @@ window.PERSONAL_DATA = {
     }
   ],
 
-  // Open expandable shelves for adding your own writing, quotes, or tinkering logs later
   openSlots: [
     {
       kicker: "STORIES & WORLD-BUILDING",

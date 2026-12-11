@@ -6,7 +6,7 @@
   <title>Personal Space — Manas Anmol</title>
   <meta
     name="description"
-    content="Personal space of Manas Anmol — Dark fantasy writing & world-building, Arch Linux tinkering, visual design, and campus life at IISER Pune."
+    content="Personal space of Manas Anmol — Reading list, favorite series, games, dark fantasy world-building, Linux tinkering, and campus life at IISER Pune."
   />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -53,7 +53,7 @@
 
   <main id="personal-main">
     <!-- Personal Hero -->
-    <section class="hero section">
+    <section class="section" style="padding-top: 44px; padding-bottom: 54px;">
       <div class="container personal-hero-grid">
         <figure class="personal-photo-card">
           <img
@@ -71,29 +71,88 @@
           <span class="section-kicker">OFF-LAB · PERSONAL SPACE</span>
           <h1 class="hero-title">Beyond the Equations</h1>
           <p class="hero-headline">
-            World-building, Linux systems, student design &amp; life between Jaipur and IISER Pune.
+            Books, series, games, dark fantasy world-building &amp; Linux tinkering.
           </p>
           <p class="hero-bio">
-            While the main portfolio tracks my physics simulations and academic research, this page is a
-            quieter space for the things I spend time on outside problem sets: writing dark fantasy, tinkering
-            with Linux internals and filesystems, designing visuals for campus events, and teaching science.
+            A quieter corner outside physics simulations—tracking the fantasy, sci-fi, and literature
+            I'm reading, the shows and games that stick with me, Linux systems tinkering, and campus life
+            at IISER Pune.
           </p>
 
           <div class="hero-cta">
-            <a href="index.html" class="btn btn-primary">← Back to Physics Portfolio</a>
-            <a id="personal-github-btn" href="https://github.com/MightyManas" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub ↗</a>
-            <a href="index.html#contact" class="btn btn-ghost">Contact</a>
+            <a href="#books" class="btn btn-primary">Reading Shelf ↓</a>
+            <a href="#media" class="btn btn-secondary">Series &amp; Games ↓</a>
+            <a href="index.html" class="btn btn-ghost">← Physics Portfolio</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Writing & Systems -->
+    <!-- Reading List (Books with Covers & Filter Tabs) -->
+    <section id="books" class="section section-alt">
+      <div class="container">
+        <div class="shelf-head">
+          <div>
+            <span class="section-kicker">01 / READING SHELF</span>
+            <h2 class="section-title">Bookshelf</h2>
+          </div>
+
+          <div class="filter-pills" role="tablist" aria-label="Filter reading list">
+            <button type="button" class="filter-pill active" role="tab" aria-selected="true" data-book-filter="all">All</button>
+            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-book-filter="read">Read</button>
+            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-book-filter="reading">Reading</button>
+            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-book-filter="upnext">Up Next</button>
+          </div>
+        </div>
+
+        <div id="books-grid" class="books-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Series & Games -->
+    <section id="media" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">02 / WATCHED &amp; PLAYED</span>
+          <h2 class="section-title">Pinned Series &amp; Games</h2>
+        </div>
+
+        <div class="two-col-grid">
+          <article class="panel-card">
+            <div class="panel-head">
+              <div>
+                <span class="project-kind">SERIES · PINNED FAVORITES</span>
+                <h3>Shows &amp; Anime</h3>
+              </div>
+              <span class="mono-badge">PINNED</span>
+            </div>
+            <ul id="series-list" class="media-list"></ul>
+          </article>
+
+          <article class="panel-card">
+            <div class="panel-head">
+              <div>
+                <span class="project-kind">INTERACTIVE WORLDS</span>
+                <h3>Games</h3>
+              </div>
+              <span class="mono-badge">LIBRARY</span>
+            </div>
+            <ul id="games-list" class="media-list"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Writing, Linux & Expandable Open Shelves -->
     <section id="worldbuilding" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="section-kicker">01 / CREATIVE &amp; SYSTEMS</span>
-          <h2 class="section-title">Dark Fantasy Writing &amp; Linux Tinkering</h2>
+          <span class="section-kicker">03 / CREATIVE, SYSTEMS &amp; OPEN SHELVES</span>
+          <h2 class="section-title">Writing, Linux &amp; Space for More</h2>
+          <p class="section-desc">
+            Core creative/technical hobbies alongside open notebook slots ready for future posts, notes,
+            and snapshots (configured in <code>personal-data.js</code>).
+          </p>
         </div>
 
         <div class="two-col-grid">
@@ -109,13 +168,9 @@
               </div>
             </div>
             <p>
-              Outside numerical models, I enjoy writing dark fantasy and building fictional worlds—crafting
-              histories, political fractures, magic systems with strict costs, and atmospheric character arcs.
+              Writing dark fantasy and designing fictional worlds—crafting histories, political fractures,
+              hard-cost magic systems, and character arcs.
             </p>
-            <div class="personal-note-box">
-              <strong>Notebook Shelf:</strong> You can drop short excerpts, chapter links, or world-building
-              notes directly here in <code>personal.html</code> whenever you want to share them publicly.
-            </div>
           </article>
 
           <article id="systems" class="panel-card">
@@ -132,16 +187,13 @@
               </div>
             </div>
             <p>
-              Interested in systems-level understanding of Linux and operating systems—partition layouts,
-              bootloaders (<code>GRUB</code>), copy-on-write filesystems (<code>Btrfs</code>), shell automation
-              in <code>Bash</code>, and open-source scientific tooling.
+              Systems-level exploration of Linux internals—bootloaders (<code>GRUB</code>), copy-on-write
+              filesystems (<code>Btrfs</code>), shell automation in <code>Bash</code>, and open-source tools.
             </p>
-            <div class="personal-note-box">
-              <strong>Environment:</strong> Comfortable working across Linux CLI workflows, Git, LaTeX, and
-              building open-source scientific utilities.
-            </div>
           </article>
         </div>
+
+        <div id="open-slots-grid" class="slots-grid"></div>
       </div>
     </section>
 
@@ -149,7 +201,7 @@
     <section id="campus" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="section-kicker">02 / CAMPUS LIFE &amp; OUTREACH</span>
+          <span class="section-kicker">04 / CAMPUS LIFE &amp; OUTREACH</span>
           <h2 class="section-title">IISER Pune Clubs, Design &amp; Teaching</h2>
         </div>
 
@@ -163,8 +215,7 @@
             </div>
             <p>
               Coordinated technical activities, coding sessions, and student-led events. Participated in
-              applicant interviews and coordinator selection, working with student teams to organise club
-              programming.
+              applicant interviews and coordinator selection.
             </p>
           </article>
 
@@ -176,8 +227,8 @@
               </div>
             </div>
             <p>
-              Coordinated design-related activities and visual organisation for Mimamsa institute events, and
-              contributed visual material and design work for the Mathematics Club.
+              Coordinated design activities and visual organisation for Mimamsa institute events, and
+              contributed visual material for the Mathematics Club.
             </p>
           </article>
 
@@ -189,8 +240,7 @@
               </div>
             </div>
             <p>
-              Volunteered in the Disha SNP programme, contributing to classroom teaching and science education
-              outreach activities for students.
+              Volunteered in the Disha SNP programme, contributing to teaching and science education outreach.
             </p>
           </article>
 
@@ -202,8 +252,8 @@
               </div>
             </div>
             <p>
-              Completed schooling at DAV Public School, Jaipur (Rajasthan) before moving to Pune for the BS–MS
-              programme at IISER Pune. Fluent in English (Professional) and Hindi (Native).
+              Schooling at DAV Public School, Jaipur before moving to Pune for the BS–MS programme at IISER
+              Pune. Fluent in English and Hindi.
             </p>
           </article>
         </div>
@@ -219,6 +269,7 @@
   </footer>
 
   <script src="config.js"></script>
+  <script src="personal-data.js"></script>
   <script src="personal.js"></script>
 </body>
 </html>

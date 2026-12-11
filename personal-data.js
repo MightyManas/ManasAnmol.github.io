@@ -165,6 +165,40 @@ window.PERSONAL_DATA = {
         "मीठी ठंडाई से हमने अपनी प्यास बुझाई,",
         "वरना पता नही कितने देर और खेलते भाई,"
       ]
+    },
+    {
+      title: "Hellfire",
+      lang: "en",
+      tag: "English Poetry",
+      lines: [
+        "On my path to the blues,",
+        "To break myself in you,",
+        "Walk in through the hell,",
+        "To feel what one cannot tell,",
+        "To write on my skin, all the pain",
+        "So i can win this stupid game,",
+        "Against the hot flames to burn,",
+        "To reach it, that is bright as sun,"
+      ]
+    },
+    {
+      title: "चांद और तारे",
+      lang: "hi",
+      tag: "Hindi Poetry",
+      lines: [
+        "यू जो शहरों में रहने लगा हु आजकल,",
+        "रुठी हुई सी है चंदा की शकल,",
+        "सुनसान पड़ा है यह जगमग आसमान,",
+        "कहाँ गया वो तारों का अनुशासन,",
+        "बादलों ने भी करी अपनी दुकानें बंद,",
+        "किस गुनाह का है ये दण्ड।",
+        "",
+        "यू जो शहरों में रहने लगा हु आजकल,",
+        "शहरों ने भी की है आकाश की नकल,",
+        "रात के राजा चंद्रमा के टूटे अरमान,",
+        "मानो तारों ने दिया हो बगावत का फरमान,",
+        "पत्थरों की इमारतो पर आ बसे है ये टिमटिमाते तारे,"
+      ]
     }
   ],
 

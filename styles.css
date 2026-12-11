@@ -1741,9 +1741,9 @@ html[data-theme="light"] .btn-primary {
 
 .poetry-grid {
   display: grid;
-  grid-template-columns: 1.35fr 0.65fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: 20px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .poem-card {

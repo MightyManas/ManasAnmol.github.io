@@ -188,6 +188,48 @@ document.addEventListener("DOMContentLoaded", () => {
       .join("");
   }
 
+  // Render Poetry
+  const poetryGrid = document.getElementById("poetry-grid");
+  if (poetryGrid && Array.isArray(data.poems)) {
+    poetryGrid.innerHTML = "";
+    data.poems.forEach((poem) => {
+      const card = document.createElement("article");
+      card.className = "panel-card poem-card";
+
+      const head = document.createElement("div");
+      head.className = "panel-head";
+      const titleBox = document.createElement("div");
+      const kicker = document.createElement("span");
+      kicker.className = "project-kind";
+      kicker.textContent = poem.tag || "POETRY";
+      const h3 = document.createElement("h3");
+      h3.textContent = poem.title;
+      titleBox.append(kicker, h3);
+
+      const badge = document.createElement("span");
+      badge.className = "mono-badge";
+      badge.textContent = (poem.lang || "hi").toUpperCase();
+      head.append(titleBox, badge);
+
+      const verse = document.createElement("pre");
+      verse.className = "poem-verse";
+      if (poem.lang) verse.setAttribute("lang", poem.lang);
+      verse.textContent = (poem.lines || []).join("\n");
+
+      card.append(head, verse);
+      poetryGrid.appendChild(card);
+    });
+
+    const addSlot = document.createElement("article");
+    addSlot.className = "personal-note-box slot-card poem-slot";
+    addSlot.innerHTML = `
+      <span class="project-kind">NEXT ENTRY</span>
+      <h4>More Poems &amp; Drafts</h4>
+      <p>Append new objects to <code>poems</code> in <code>personal-data.js</code> to display additional Hindi or English verses here.</p>
+    `;
+    poetryGrid.appendChild(addSlot);
+  }
+
   // Render Expandable Open Slots
   const slotsGrid = document.getElementById("open-slots-grid");
   if (slotsGrid && Array.isArray(data.openSlots)) {

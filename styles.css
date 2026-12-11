@@ -1739,6 +1739,34 @@ html[data-theme="light"] .btn-primary {
   gap: 16px;
 }
 
+.poetry-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.poem-card {
+  border-left: 3px solid var(--amber);
+}
+
+.poem-verse {
+  margin: 4px 0 0;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  font-family: "Noto Sans Devanagari", var(--font-serif);
+  font-size: 1.03rem;
+  line-height: 1.95;
+  color: var(--text);
+  white-space: pre-wrap;
+}
+
+.poem-slot {
+  height: 100%;
+}
+
 .slot-card h4 {
   margin: 4px 0 6px;
   font-family: var(--font-serif);
@@ -1752,7 +1780,8 @@ html[data-theme="light"] .btn-primary {
 }
 
 @media (max-width: 780px) {
-  .slots-grid {
+  .slots-grid,
+  .poetry-grid {
     grid-template-columns: 1fr;
   }
 }

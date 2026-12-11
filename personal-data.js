@@ -141,12 +141,39 @@ window.PERSONAL_DATA = {
     { title: "Valorant", genre: "Tactical FPS", note: "" }
   ],
 
+  // Poems (add new poems directly to this list anytime)
+  poems: [
+    {
+      title: "रंग और यारी (Holi)",
+      lang: "hi",
+      tag: "Hindi Poetry",
+      lines: [
+        "उतरे थे आज यारो के संग,",
+        "खेलने हम खूब सारे रंग,",
+        "चिलचिलाती गर्मी हो या कड़कती धूप,",
+        "लेकिन पैचान में नहीं आ रहा था किसी का रूप।",
+        "झूम उठा माहोल गीत और गुलाल से,",
+        "लगा रहे थे सभी ठुमके कमाल के,",
+        "लाल पीला हरा या हो गुलाबी,",
+        "नाचे ऐसा मानो अंदाज हो नवाबी,",
+        "शीतल जल से जो ठंडक जो आई,",
+        "कर दिया हमारे चेहरे की सफाई,",
+        "चर्चा में आए नाम अनेक,",
+        "जिन्हे रंग नहीं लगा सका कोई भी एक,",
+        "इससे पहले कुछ भी हम कह सके,",
+        "मज़बूत कंधो पर उठा लिया हमें,",
+        "मीठी ठंडाई से हमने अपनी प्यास बुझाई,",
+        "वरना पता नही कितने देर और खेलते भाई,"
+      ]
+    }
+  ],
+
   // Open expandable shelves for adding your own writing, quotes, or tinkering logs later
   openSlots: [
     {
-      kicker: "STORIES, POEMS & WORLD-BUILDING",
-      title: "Writing Shelf",
-      body: "Space reserved for short stories, poems, fantasy drafts, or chapter links."
+      kicker: "STORIES & WORLD-BUILDING",
+      title: "Fiction & Fantasy Drafts",
+      body: "Space reserved for short story drafts, lore notes, or chapter links."
     },
     {
       kicker: "NOTES & QUOTES",

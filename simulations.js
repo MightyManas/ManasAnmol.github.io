@@ -884,10 +884,10 @@ class NavierStokesSim {
       const val = Math.max(0, Math.min(1, dye[i]));
       const p = i * 4;
       if (!isLight) {
-        // Dark-lab Magma / Cyan-Amber scientific palette
-        const r = Math.min(255, Math.floor(10 + 245 * Math.pow(val, 1.35)));
-        const g = Math.min(255, Math.floor(14 + 175 * Math.pow(val, 1.9) + 60 * val * (1 - val)));
-        const b = Math.min(255, Math.floor(20 + 210 * Math.pow(val, 0.75) * (1 - 0.55 * val)));
+        // Pure AMOLED Black -> Cyan-Amber scientific palette
+        const r = Math.min(255, Math.floor(255 * Math.pow(val, 1.35)));
+        const g = Math.min(255, Math.floor(189 * Math.pow(val, 1.9) + 65 * val * (1 - val)));
+        const b = Math.min(255, Math.floor(230 * Math.pow(val, 0.75) * (1 - 0.55 * val)));
         data[p] = r;
         data[p + 1] = g;
         data[p + 2] = b;

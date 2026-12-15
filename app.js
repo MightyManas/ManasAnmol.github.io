@@ -41,9 +41,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const isDark = root.getAttribute("data-theme") !== "light";
     if (isDark) {
       return {
-        bg: "#080d16",
+        bg: "#000000",
         spinUp: "#38bdf8",
-        spinDown: "#121a28",
+        spinDown: "#080b12",
         spanning: "#f59e0b",
         largest: "#38bdf8",
         mediumCluster: "#2b6cb0",

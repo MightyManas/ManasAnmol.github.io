@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
   applyTheme(localStorage.getItem("portfolio-theme") || "dark");
 
   const getPalette = () => ({
-    bg: root.getAttribute("data-theme") !== "light" ? "#080d16" : "#f8f6f0"
+    bg: root.getAttribute("data-theme") !== "light" ? "#000000" : "#f8f6f0"
   });
 
   const renderMath = () => {

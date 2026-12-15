@@ -36,8 +36,8 @@
       };
     }
     return {
-      paper: "#111827",
-      plot: "#0b111d",
+      paper: "#080a0f",
+      plot: "#000000",
       text: "#e2e8f0",
       muted: "#94a3b8",
       grid: "rgba(148, 163, 184, 0.12)",

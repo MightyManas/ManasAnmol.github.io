@@ -9,14 +9,14 @@
   --max-width: 1180px;
 }
 
-/* Deep Navy / Charcoal Scientific Monograph (Default) */
+/* Pure AMOLED Black Scientific Monograph (Default) */
 html[data-theme="dark"] {
-  --bg: #080c14;
-  --bg-alt: #0c121e;
-  --surface: #111827;
-  --surface-elevated: #172033;
-  --border: rgba(148, 163, 184, 0.14);
-  --border-strong: rgba(148, 163, 184, 0.28);
+  --bg: #000000;
+  --bg-alt: #040507;
+  --surface: #080a0f;
+  --surface-elevated: #0e121a;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.3);
   --text: #e2e8f0;
   --text-muted: #94a3b8;
   --text-dim: #64748b;
@@ -26,8 +26,8 @@ html[data-theme="dark"] {
   --amber-soft: rgba(245, 158, 11, 0.13);
   --emerald: #34d399;
   --emerald-soft: rgba(52, 211, 153, 0.12);
-  --grid-line: rgba(148, 163, 184, 0.045);
-  --shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+  --grid-line: rgba(148, 163, 184, 0.055);
+  --shadow: 0 18px 44px rgba(0, 0, 0, 0.72);
 }
 
 /* Light Monograph Theme (arXiv / LaTeX Paper) */

@@ -19,10 +19,10 @@ html[data-bp-theme="light"] {
   --bp-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
 }
 
-/* Obsidian Schematic Mode (Dark HUD variant) */
+/* AMOLED Black Schematic Mode (Dark HUD variant) */
 html[data-bp-theme="dark"] {
-  --bp-bg: #050911;
-  --bp-panel: rgba(11, 18, 32, 0.86);
+  --bp-bg: #000000;
+  --bp-panel: rgba(5, 7, 12, 0.9);
   --bp-ink: #e2e8f0;
   --bp-muted: #94a3b8;
   --bp-accent: #38bdf8;

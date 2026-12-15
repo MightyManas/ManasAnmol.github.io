@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-bp-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chaos Map Blueprint — Manas Anmol</title>
+  <meta
+    name="description"
+    content="Blueprint schematic interactive chaos laboratory: Clifford strange attractor, Lorenz-63 butterfly divergence, Logistic bifurcation, and Rössler attractor."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="chaos.css?v=20261215" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050911'/%3E%3Cpath d='M16 46 L26 18 L32 34 L38 18 L48 46' stroke='%2338bdf8' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='14' r='3' fill='%23f59e0b'/%3E%3C/svg%3E"
+  />
+</head>
+<body>
+  <div class="bp-grid-bg" aria-hidden="true"></div>
+
+  <div class="bp-shell">
+    <!-- Top HUD Bar -->
+    <header class="bp-topbar">
+      <div class="bp-brand">
+        <span>MANAS ANMOL</span>
+        <a href="index.html" class="bp-back">← Portfolio</a>
+        <a href="lab.html" class="bp-back">Physics Lab</a>
+      </div>
+
+      <div class="bp-center-switch">
+        <button id="bp-mode-pill" type="button" class="bp-mode-pill" title="Cycle chaos map">
+          ATTRACTOR · CLIFFORD MAP
+        </button>
+      </div>
+
+      <div class="bp-top-right">
+        <span id="bp-clock">PUNE · IST</span>
+        <button id="bp-theme-toggle" type="button" class="bp-theme-btn">DARK SCHEMATIC</button>
+      </div>
+    </header>
+
+    <!-- Main 3-Column Blueprint Stage -->
+    <main class="bp-stage">
+      <!-- Left HUD Column -->
+      <aside class="bp-col-left">
+        <div class="bp-title-block">
+          <h1 class="bp-headline">CHAOS,<br />BY DESIGN.</h1>
+          <span class="bp-subtag">DYNAMICAL SYSTEMS · PHASE-SPACE BLUEPRINT</span>
+        </div>
+
+        <section class="bp-card" aria-label="Chaos Map Controls">
+          <div class="bp-card-bar">
+            <span>Instruction / Parameters</span>
+            <span>SYS-01</span>
+          </div>
+          <div class="bp-card-body">
+            <div class="bp-map-tabs" role="tablist" aria-label="Select chaos map">
+              <button type="button" class="bp-map-btn active" data-chaos-map="clifford">01 · Clifford</button>
+              <button type="button" class="bp-map-btn" data-chaos-map="lorenz">02 · Lorenz</button>
+              <button type="button" class="bp-map-btn" data-chaos-map="logistic">03 · Logistic</button>
+              <button type="button" class="bp-map-btn" data-chaos-map="rossler">04 · Rössler</button>
+            </div>
+
+            <div id="bp-sliders" class="bp-sliders"></div>
+
+            <div class="bp-btn-row">
+              <button id="bp-toggle-run" type="button" class="bp-action-btn">Pause</button>
+              <button id="bp-reset" type="button" class="bp-action-btn">Reset</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="bp-card" aria-label="Core Portfolio Pages">
+          <div class="bp-card-bar">
+            <span>Core Threads</span>
+            <span>INDEX</span>
+          </div>
+          <div class="bp-card-body">
+            <ul class="bp-thread-list">
+              <li><a href="index.html"><span>00 · Home &amp; Navier-Stokes</span><span>→</span></a></li>
+              <li><a href="research.html"><span>01 · SIRW, NQS &amp; Percolation</span><span>→</span></a></li>
+              <li><a href="lab.html"><span>02 · Physics Lab &amp; Plots</span><span>→</span></a></li>
+              <li><a href="about.html"><span>03 · About, Skills &amp; CV</span><span>→</span></a></li>
+              <li><a href="personal.html"><span>04 · Personal Space</span><span>→</span></a></li>
+            </ul>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Center Chaos Map Viewport -->
+      <section class="bp-center" aria-label="Interactive Chaos Map Canvas">
+        <span class="bp-axis-label bp-axis-top">PHASE MANIFOLD · REAL-TIME</span>
+        <canvas id="chaos-canvas"></canvas>
+        <span class="bp-axis-label bp-axis-bottom">DRAG TO ROTATE 3D ATTRACTORS</span>
+        <span class="bp-axis-label bp-axis-right">RK4 / DISCRETE ITERATION</span>
+
+        <div class="bp-callout-tag">
+          <span id="bp-callout-title" class="bp-callout-title">CLIFFORD MAP</span>
+          <div id="bp-callout-desc">
+            2D Strange Attractor density field.
+          </div>
+        </div>
+      </section>
+
+      <!-- Right HUD Column -->
+      <aside class="bp-col-right">
+        <section class="bp-card" aria-label="Telemetry and Equations">
+          <div class="bp-card-bar">
+            <span>Interactivity / Telemetry</span>
+            <span>LIVE</span>
+          </div>
+          <div class="bp-card-body">
+            <div id="bp-telemetry" class="bp-telemetry-grid"></div>
+            <div id="bp-eq" class="bp-eq-box"></div>
+            <canvas id="divergence-spark" width="250" height="76" title="Twin-trajectory divergence ||Δr(t)||"></canvas>
+          </div>
+        </section>
+
+        <section class="bp-card" aria-label="Profile Note">
+          <div class="bp-card-bar">
+            <span>Manas Anmol · IISER Pune</span>
+            <span>NOTE</span>
+          </div>
+          <div class="bp-card-body">
+            <p style="margin: 0 0 8px;">
+              BS–MS Physics student (Data Science minor) exploring deterministic chaos, statistical mechanics,
+              and numerical simulation in Python &amp; C++.
+            </p>
+            <div class="bp-footer-links">
+              <a href="https://github.com/MightyManas" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://www.linkedin.com/in/manas-anmol-0995a1189/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="assets/Manas_Anmol_CV.pdf" download>CV PDF</a>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Bottom HUD Strip -->
+    <footer class="bp-footer">
+      <span>DYNAMICAL SYSTEMS BLUEPRINT · MANASANMOL.IS-A.DEV</span>
+      <div class="bp-footer-links">
+        <a href="index.html">Home</a>
+        <a href="research.html">Research</a>
+        <a href="lab.html">Lab</a>
+        <a href="personal.html">Personal</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="chaos.js?v=20261215"></script>
+</body>
+</html>
